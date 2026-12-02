@@ -5,13 +5,14 @@ export type CategoryId =
   | 'animated'
   | 'shows'
   | 'anime'
-  | 'animemovies'
   | 'manhwa'
   | 'games';
 
 export type RegionId = 'global' | 'indian';
 
 export type AnimatedSubId = 'movies' | 'series';
+
+export type AnimeSubId = 'series' | 'movies';
 
 export type FolderKey =
   | 'movies'

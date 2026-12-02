@@ -9,6 +9,7 @@ import {
 } from '../constants/archive';
 import type {
   AnimatedSubId,
+  AnimeSubId,
   ArchiveStateMap,
   CategoryId,
   ContextMenuState,
@@ -42,6 +43,9 @@ interface UndoEntry {
 
 function getInitialCategory(): CategoryId {
   const prefs = loadUiPrefs();
+  if (prefs.lastCategory === 'animemovies') {
+    return 'anime';
+  }
   if (prefs.lastCategory && CATEGORIES.some((c) => c.id === prefs.lastCategory)) {
     return prefs.lastCategory as CategoryId;
   }
@@ -59,6 +63,14 @@ function getInitialAnimatedSub(): AnimatedSubId {
   return prefs.lastAnimatedSub === 'series' ? 'series' : 'movies';
 }
 
+function getInitialAnimeSub(): AnimeSubId {
+  const prefs = loadUiPrefs();
+  if (prefs.lastCategory === 'animemovies' || prefs.lastAnimeSub === 'movies') {
+    return 'movies';
+  }
+  return 'series';
+}
+
 function getInitialTone(): ToneId {
   const prefs = loadUiPrefs();
   if (prefs.tone && TONE_OPTIONS.some((t) => t.id === prefs.tone)) {
@@ -74,6 +86,7 @@ export function useArchiveState() {
   const [currentRegion, setCurrentRegion] = useState<RegionId>(getInitialRegion);
   const [currentAnimatedSub, setCurrentAnimatedSub] =
     useState<AnimatedSubId>(getInitialAnimatedSub);
+  const [currentAnimeSub, setCurrentAnimeSub] = useState<AnimeSubId>(getInitialAnimeSub);
   const [searchQuery, setSearchQuery] = useState('');
   const [manualWatchlistOverride, setManualWatchlistOverride] = useState<boolean | null>(() => {
     const prefs = loadUiPrefs();
@@ -98,8 +111,8 @@ export function useArchiveState() {
   const toastTimerRef = useRef<number | null>(null);
 
   const activeFolderKey = useMemo(
-    () => resolveFolderKey(currentCategory, currentRegion, currentAnimatedSub),
-    [currentCategory, currentRegion, currentAnimatedSub],
+    () => resolveFolderKey(currentCategory, currentRegion, currentAnimatedSub, currentAnimeSub),
+    [currentCategory, currentRegion, currentAnimatedSub, currentAnimeSub],
   );
 
   const currentFiles = useMemo(() => manifest[activeFolderKey] ?? [], [activeFolderKey]);
@@ -178,10 +191,18 @@ export function useArchiveState() {
       lastCategory: currentCategory,
       lastRegion: currentRegion,
       lastAnimatedSub: currentAnimatedSub,
+      lastAnimeSub: currentAnimeSub,
       watchlistOpen: manualWatchlistOverride ?? undefined,
       tone,
     });
-  }, [currentCategory, currentRegion, currentAnimatedSub, manualWatchlistOverride, tone]);
+  }, [
+    currentCategory,
+    currentRegion,
+    currentAnimatedSub,
+    currentAnimeSub,
+    manualWatchlistOverride,
+    tone,
+  ]);
 
   const showToast = useCallback((title: string, targetLabel: string, canUndo: boolean) => {
     if (toastTimerRef.current) {
@@ -250,6 +271,11 @@ export function useArchiveState() {
 
   const selectAnimatedSub = useCallback((sub: AnimatedSubId) => {
     setCurrentAnimatedSub(sub);
+    setContextMenu((prev) => ({ ...prev, isOpen: false }));
+  }, []);
+
+  const selectAnimeSub = useCallback((sub: AnimeSubId) => {
+    setCurrentAnimeSub(sub);
     setContextMenu((prev) => ({ ...prev, isOpen: false }));
   }, []);
 
@@ -369,6 +395,7 @@ export function useArchiveState() {
     currentCategory,
     currentRegion,
     currentAnimatedSub,
+    currentAnimeSub,
     activeFolderKey,
     searchQuery,
     setSearchQuery,
@@ -384,6 +411,7 @@ export function useArchiveState() {
     selectCategory,
     selectRegion,
     selectAnimatedSub,
+    selectAnimeSub,
     toggleWatchlist,
     openContextMenu,
     closeContextMenu,

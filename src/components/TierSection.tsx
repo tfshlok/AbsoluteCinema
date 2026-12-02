@@ -72,7 +72,7 @@ export function TierSection({
       {/* Right Poster Grid */}
       <div>
         {files.length > 0 ? (
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(124px,1fr))] gap-4 sm:grid-cols-[repeat(auto-fill,minmax(140px,1fr))]">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(128px,1fr))] gap-4 sm:grid-cols-[repeat(auto-fill,minmax(144px,1fr))]">
             {files.map((file) => (
               <PosterCard
                 key={`${folderKey}/${file}`}

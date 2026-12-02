@@ -14,6 +14,7 @@ export interface UiPreferences {
   lastCategory?: string;
   lastRegion?: string;
   lastAnimatedSub?: string;
+  lastAnimeSub?: string;
   watchlistOpen?: boolean;
   tone?: ToneId;
 }

@@ -58,7 +58,7 @@ export function WatchlistSection({
           }`}
         >
           {files.length > 0 ? (
-            <div className="grid grid-cols-[repeat(auto-fill,minmax(96px,1fr))] gap-3 sm:grid-cols-[repeat(auto-fill,minmax(108px,1fr))]">
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(106px,1fr))] gap-3 sm:grid-cols-[repeat(auto-fill,minmax(120px,1fr))]">
               {files.map((file) => (
                 <PosterCard
                   key={`${folderKey}/${file}`}

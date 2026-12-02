@@ -19,6 +19,7 @@ export function App() {
     currentCategory,
     currentRegion,
     currentAnimatedSub,
+    currentAnimeSub,
     activeFolderKey,
     searchQuery,
     setSearchQuery,
@@ -33,6 +34,7 @@ export function App() {
     selectCategory,
     selectRegion,
     selectAnimatedSub,
+    selectAnimeSub,
     toggleWatchlist,
     openContextMenu,
     closeContextMenu,
@@ -100,8 +102,10 @@ export function App() {
             currentCategory={currentCategory}
             currentRegion={currentRegion}
             currentAnimatedSub={currentAnimatedSub}
+            currentAnimeSub={currentAnimeSub}
             onSelectRegion={selectRegion}
             onSelectAnimatedSub={selectAnimatedSub}
+            onSelectAnimeSub={selectAnimeSub}
             watchlistVisible={watchlistVisible}
             onToggleWatchlist={toggleWatchlist}
           />

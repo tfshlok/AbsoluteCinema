@@ -1,5 +1,6 @@
 import type {
   AnimatedSubId,
+  AnimeSubId,
   CategoryId,
   FolderKey,
   PlacementId,
@@ -23,7 +24,7 @@ export const TONE_OPTIONS: ToneOption[] = [
   { id: 'violet', label: 'Violet', hex: '#8b5cf6' },
 ];
 
-export type SubFilterKind = 'region' | 'animated' | null;
+export type SubFilterKind = 'region' | 'animated' | 'anime' | null;
 
 export interface CategoryConfig {
   id: CategoryId;
@@ -47,8 +48,7 @@ export const CATEGORIES: CategoryConfig[] = [
   { id: 'movies', label: 'Movies', subFilter: 'region' },
   { id: 'animated', label: 'Animated', subFilter: 'animated' },
   { id: 'shows', label: 'Shows', subFilter: 'region' },
-  { id: 'anime', label: 'Anime', subFilter: null },
-  { id: 'animemovies', label: 'Anime Movies', subFilter: null },
+  { id: 'anime', label: 'Anime', subFilter: 'anime' },
   { id: 'manhwa', label: 'Manhwa', subFilter: null },
   { id: 'games', label: 'Games', subFilter: null },
 ];
@@ -61,6 +61,11 @@ export const REGIONS: { id: RegionId; label: string }[] = [
 export const ANIMATED_SUBS: { id: AnimatedSubId; label: string }[] = [
   { id: 'movies', label: 'Movies' },
   { id: 'series', label: 'Series' },
+];
+
+export const ANIME_SUBS: { id: AnimeSubId; label: string }[] = [
+  { id: 'series', label: 'Series' },
+  { id: 'movies', label: 'Movies' },
 ];
 
 export const TIERS: TierConfig[] = [
@@ -127,6 +132,7 @@ export function resolveFolderKey(
   category: CategoryId,
   region: RegionId,
   animatedSub: AnimatedSubId,
+  animeSub: AnimeSubId,
 ): FolderKey {
   if (category === 'movies') {
     return region === 'indian' ? 'indianmovies' : 'movies';
@@ -136,6 +142,9 @@ export function resolveFolderKey(
   }
   if (category === 'animated') {
     return animatedSub === 'series' ? 'animatedseries' : 'animatedmovies';
+  }
+  if (category === 'anime') {
+    return animeSub === 'movies' ? 'animemovies' : 'anime';
   }
   return category;
 }
@@ -152,6 +161,9 @@ export function getCategoryTotalCount(
   }
   if (category === 'animated') {
     return (manifest.animatedmovies?.length ?? 0) + (manifest.animatedseries?.length ?? 0);
+  }
+  if (category === 'anime') {
+    return (manifest.anime?.length ?? 0) + (manifest.animemovies?.length ?? 0);
   }
   return manifest[category]?.length ?? 0;
 }
