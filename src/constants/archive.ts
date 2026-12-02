@@ -25,7 +25,6 @@ export interface TierConfig {
   id: TierId;
   title: string;
   subtitle: string;
-  shortcut: string;
   dotColor: string;
   hoverBorder: string;
   hoverGlow: string;
@@ -40,6 +39,7 @@ export const CATEGORIES: CategoryConfig[] = [
   { id: 'anime', label: 'Anime', hasRegion: false },
   { id: 'animemovies', label: 'Anime Movies', hasRegion: false },
   { id: 'manhwa', label: 'Manhwa', hasRegion: false },
+  { id: 'games', label: 'Games', hasRegion: false },
 ];
 
 export const REGIONS: { id: RegionId; label: string }[] = [
@@ -52,10 +52,9 @@ export const TIERS: TierConfig[] = [
     id: 'absolute-cinema',
     title: 'Absolute Cinema',
     subtitle: 'S-Tier',
-    shortcut: '2',
     dotColor: 'bg-amber-400',
-    hoverBorder: 'hover:border-amber-400/50',
-    hoverGlow: 'hover:shadow-[0_10px_28px_-8px_rgba(251,191,36,0.28)]',
+    hoverBorder: 'hover:border-amber-400/55',
+    hoverGlow: 'hover:shadow-[0_12px_28px_-8px_rgba(251,191,36,0.28)]',
     accentLine: 'from-amber-400/70 via-amber-400/20 to-transparent',
     dropHighlight: 'bg-amber-500/[0.04] ring-1 ring-amber-400/45',
   },
@@ -63,10 +62,9 @@ export const TIERS: TierConfig[] = [
     id: 'peak-fiction',
     title: 'Peak Fiction',
     subtitle: 'A-Tier',
-    shortcut: '3',
     dotColor: 'bg-violet-400',
-    hoverBorder: 'hover:border-violet-400/50',
-    hoverGlow: 'hover:shadow-[0_10px_28px_-8px_rgba(139,92,246,0.3)]',
+    hoverBorder: 'hover:border-violet-400/55',
+    hoverGlow: 'hover:shadow-[0_12px_28px_-8px_rgba(139,92,246,0.3)]',
     accentLine: 'from-violet-400/70 via-violet-400/20 to-transparent',
     dropHighlight: 'bg-violet-500/[0.04] ring-1 ring-violet-400/45',
   },
@@ -74,10 +72,9 @@ export const TIERS: TierConfig[] = [
     id: 'watchable',
     title: 'Watchable',
     subtitle: 'B-Tier',
-    shortcut: '4',
     dotColor: 'bg-sky-400',
-    hoverBorder: 'hover:border-sky-400/50',
-    hoverGlow: 'hover:shadow-[0_10px_28px_-8px_rgba(56,189,248,0.26)]',
+    hoverBorder: 'hover:border-sky-400/55',
+    hoverGlow: 'hover:shadow-[0_12px_28px_-8px_rgba(56,189,248,0.26)]',
     accentLine: 'from-sky-400/65 via-sky-400/20 to-transparent',
     dropHighlight: 'bg-sky-500/[0.04] ring-1 ring-sky-400/45',
   },
@@ -85,10 +82,9 @@ export const TIERS: TierConfig[] = [
     id: 'waste-of-time',
     title: 'Waste Of Time',
     subtitle: 'D-Tier',
-    shortcut: '5',
     dotColor: 'bg-rose-400',
-    hoverBorder: 'hover:border-rose-400/50',
-    hoverGlow: 'hover:shadow-[0_10px_28px_-8px_rgba(244,63,94,0.26)]',
+    hoverBorder: 'hover:border-rose-400/55',
+    hoverGlow: 'hover:shadow-[0_12px_28px_-8px_rgba(244,63,94,0.26)]',
     accentLine: 'from-rose-400/65 via-rose-400/20 to-transparent',
     dropHighlight: 'bg-rose-500/[0.04] ring-1 ring-rose-400/45',
   },
@@ -97,14 +93,12 @@ export const TIERS: TierConfig[] = [
 export const PLACEMENT_OPTIONS: {
   id: PlacementId;
   label: string;
-  shortcut: string;
   dotColor: string;
 }[] = [
-  { id: 'unwatched', label: 'Watchlist', shortcut: '1', dotColor: 'bg-zinc-400' },
+  { id: 'unwatched', label: 'Watchlist', dotColor: 'bg-zinc-400' },
   ...TIERS.map((tier) => ({
     id: tier.id,
     label: tier.title,
-    shortcut: tier.shortcut,
     dotColor: tier.dotColor,
   })),
 ];

@@ -1,6 +1,6 @@
 import { useState, type DragEvent, type MouseEvent } from 'react';
 import type { TierConfig } from '../constants/archive';
-import type { FolderKey, PlacementId, PosterRecord } from '../types/archive';
+import type { FolderKey, PlacementId } from '../types/archive';
 import { PosterCard } from './PosterCard';
 
 interface TierSectionProps {
@@ -8,9 +8,7 @@ interface TierSectionProps {
   folderKey: FolderKey;
   files: string[];
   isDraggingAny: boolean;
-  getRecord: (folderKey: FolderKey, file: string) => PosterRecord;
   onContextMenu: (e: MouseEvent<HTMLElement>, folderKey: FolderKey, file: string) => void;
-  onOpenSpotlight: (folderKey: FolderKey, file: string) => void;
   onDragStartItem: (folderKey: FolderKey, file: string) => void;
   onDragEndItem: () => void;
   onDropPoster: (target: PlacementId) => void;
@@ -21,9 +19,7 @@ export function TierSection({
   folderKey,
   files,
   isDraggingAny,
-  getRecord,
   onContextMenu,
-  onOpenSpotlight,
   onDragStartItem,
   onDragEndItem,
   onDropPoster,
@@ -76,17 +72,15 @@ export function TierSection({
       {/* Right Poster Grid (full showcase size, no container box) */}
       <div>
         {files.length > 0 ? (
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(120px,1fr))] gap-4 sm:grid-cols-[repeat(auto-fill,minmax(136px,1fr))]">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(124px,1fr))] gap-4 sm:grid-cols-[repeat(auto-fill,minmax(140px,1fr))]">
             {files.map((file) => (
               <PosterCard
                 key={`${folderKey}/${file}`}
                 folderKey={folderKey}
                 file={file}
-                record={getRecord(folderKey, file)}
                 hoverBorderClass={tier.hoverBorder}
                 hoverGlowClass={tier.hoverGlow}
                 onContextMenu={onContextMenu}
-                onOpenSpotlight={onOpenSpotlight}
                 onDragStartItem={onDragStartItem}
                 onDragEndItem={onDragEndItem}
               />

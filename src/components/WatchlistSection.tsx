@@ -1,6 +1,5 @@
 import { useState, type DragEvent, type MouseEvent } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import type { FolderKey, PlacementId, PosterRecord } from '../types/archive';
+import type { FolderKey, PlacementId } from '../types/archive';
 import { PosterCard } from './PosterCard';
 
 interface WatchlistSectionProps {
@@ -10,9 +9,7 @@ interface WatchlistSectionProps {
   totalFolderFiles: number;
   searchQuery: string;
   isDraggingAny: boolean;
-  getRecord: (folderKey: FolderKey, file: string) => PosterRecord;
   onContextMenu: (e: MouseEvent<HTMLElement>, folderKey: FolderKey, file: string) => void;
-  onOpenSpotlight: (folderKey: FolderKey, file: string) => void;
   onDragStartItem: (folderKey: FolderKey, file: string) => void;
   onDragEndItem: () => void;
   onDropPoster: (target: PlacementId) => void;
@@ -25,9 +22,7 @@ export function WatchlistSection({
   totalFolderFiles,
   searchQuery,
   isDraggingAny,
-  getRecord,
   onContextMenu,
-  onOpenSpotlight,
   onDragStartItem,
   onDragEndItem,
   onDropPoster,
@@ -49,32 +44,28 @@ export function WatchlistSection({
   };
 
   return (
-    <AnimatePresence initial={false}>
-      {visible && (
-        <motion.section
-          key="watchlist-drawer"
-          initial={{ opacity: 0, height: 0, marginBottom: 0 }}
-          animate={{ opacity: 1, height: 'auto', marginBottom: 56 }}
-          exit={{ opacity: 0, height: 0, marginBottom: 0 }}
-          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          onDragOver={handleDragOver}
-          onDragLeave={handleDragLeave}
-          onDrop={handleDrop}
-          className={`overflow-hidden border-b border-white/[0.06] pb-12 transition-colors duration-200 ${
+    <section
+      aria-hidden={!visible}
+      onDragOver={handleDragOver}
+      onDragLeave={handleDragLeave}
+      onDrop={handleDrop}
+      className={`watchlist-collapse ${visible ? 'is-open' : 'pointer-events-none'}`}
+    >
+      <div className="watchlist-inner">
+        <div
+          className={`border-b border-white/[0.06] pb-10 transition-colors duration-200 ${
             isDragOver ? 'rounded-xl bg-white/[0.03] p-4 ring-1 ring-white/30' : ''
           }`}
         >
           {files.length > 0 ? (
-            <div className="grid grid-cols-[repeat(auto-fill,minmax(84px,1fr))] gap-2.5 sm:grid-cols-[repeat(auto-fill,minmax(94px,1fr))]">
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(96px,1fr))] gap-3 sm:grid-cols-[repeat(auto-fill,minmax(108px,1fr))]">
               {files.map((file) => (
                 <PosterCard
                   key={`${folderKey}/${file}`}
                   folderKey={folderKey}
                   file={file}
-                  record={getRecord(folderKey, file)}
                   compact
                   onContextMenu={onContextMenu}
-                  onOpenSpotlight={onOpenSpotlight}
                   onDragStartItem={onDragStartItem}
                   onDragEndItem={onDragEndItem}
                 />
@@ -91,8 +82,8 @@ export function WatchlistSection({
                   : 'All posters here are ranked.'}
             </p>
           )}
-        </motion.section>
-      )}
-    </AnimatePresence>
+        </div>
+      </div>
+    </section>
   );
 }

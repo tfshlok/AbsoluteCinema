@@ -6,7 +6,8 @@ export type CategoryId =
   | 'shows'
   | 'anime'
   | 'animemovies'
-  | 'manhwa';
+  | 'manhwa'
+  | 'games';
 
 export type RegionId = 'global' | 'indian';
 
@@ -18,7 +19,8 @@ export type FolderKey =
   | 'indianshows'
   | 'anime'
   | 'animemovies'
-  | 'manhwa';
+  | 'manhwa'
+  | 'games';
 
 export type TierId =
   | 'absolute-cinema'
@@ -33,8 +35,6 @@ export type PosterManifest = Record<FolderKey, string[]>;
 export interface PosterRecord {
   status: 'unwatched' | 'watched';
   tier: TierId | null;
-  note?: string;
-  rating?: number;
   updatedAt?: number;
 }
 

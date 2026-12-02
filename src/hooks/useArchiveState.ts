@@ -14,7 +14,6 @@ import type {
   FolderKey,
   PlacementId,
   PosterManifest,
-  PosterRecord,
   RegionId,
   TierId,
   ToastMessage,
@@ -30,7 +29,6 @@ import {
   makeItemKey,
   saveArchiveState,
   saveUiPrefs,
-  updatePosterMeta,
 } from '../utils/storage';
 
 const manifest = rawManifest as PosterManifest;
@@ -82,11 +80,6 @@ export function useArchiveState() {
     folderKey: 'shows',
   });
 
-  const [spotlightItem, setSpotlightItem] = useState<{
-    file: string;
-    folderKey: FolderKey;
-  } | null>(null);
-
   const [draggedItem, setDraggedItem] = useState<{
     file: string;
     folderKey: FolderKey;
@@ -133,7 +126,6 @@ export function useArchiveState() {
     return { unwatched, byTier };
   }, [archiveState, activeFolderKey, filteredFiles]);
 
-  // Count ranked items across the entire active folder (ignoring search filter)
   const folderStats = useMemo(() => {
     let watchedCount = 0;
     let unwatchedCount = 0;
@@ -149,8 +141,6 @@ export function useArchiveState() {
     };
   }, [archiveState, activeFolderKey, currentFiles]);
 
-  // Auto-open watchlist when searching or when nothing is ranked yet in this folder.
-  // Once opened, keep it open while the user is actively ranking posters until toggled.
   const watchlistVisible = useMemo(() => {
     if (normalizedQuery.length > 0 && groupedPosters.unwatched.length > 0) {
       return true;
@@ -196,12 +186,11 @@ export function useArchiveState() {
     });
     toastTimerRef.current = window.setTimeout(() => {
       setToast(null);
-    }, 3800);
+    }, 3400);
   }, []);
 
   const movePoster = useCallback(
     (folderKey: FolderKey, file: string, target: PlacementId, recordUndo = true) => {
-      // Keep watchlist open if it was visible when the user started ranking
       if (manualWatchlistOverride === null && watchlistVisible) {
         setManualWatchlistOverride(true);
       }
@@ -239,17 +228,6 @@ export function useArchiveState() {
     );
   }, [showToast]);
 
-  const savePosterMeta = useCallback(
-    (
-      folderKey: FolderKey,
-      file: string,
-      patch: Pick<PosterRecord, 'note' | 'rating'>,
-    ) => {
-      setArchiveState((prev) => updatePosterMeta(prev, folderKey, file, patch));
-    },
-    [],
-  );
-
   const selectCategory = useCallback((category: CategoryId) => {
     setCurrentCategory(category);
     setContextMenu((prev) => ({ ...prev, isOpen: false }));
@@ -270,8 +248,8 @@ export function useArchiveState() {
 
   const openContextMenu = useCallback(
     (clientX: number, clientY: number, folderKey: FolderKey, file: string) => {
-      const menuWidth = 248;
-      const menuHeight = 310;
+      const menuWidth = 232;
+      const menuHeight = 270;
       const padding = 14;
 
       const x =
@@ -297,14 +275,6 @@ export function useArchiveState() {
   const closeContextMenu = useCallback(() => {
     setContextMenu((prev) => (prev.isOpen ? { ...prev, isOpen: false } : prev));
   }, []);
-
-  const pickRandomPoster = useCallback(() => {
-    const pool =
-      groupedPosters.unwatched.length > 0 ? groupedPosters.unwatched : filteredFiles;
-    if (pool.length === 0) return;
-    const chosen = pool[Math.floor(Math.random() * pool.length)];
-    setSpotlightItem({ file: chosen, folderKey: activeFolderKey });
-  }, [groupedPosters.unwatched, filteredFiles, activeFolderKey]);
 
   const exportBackup = useCallback(() => {
     const payload = {
@@ -360,14 +330,12 @@ export function useArchiveState() {
     [archiveState],
   );
 
-  // Global keyboard shortcuts (Ctrl+Z for Undo, Escape to close overlays)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         closeContextMenu();
-        setSpotlightItem(null);
       }
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !spotlightItem) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
         const activeTag = document.activeElement?.tagName.toLowerCase();
         if (activeTag !== 'input' && activeTag !== 'textarea') {
           e.preventDefault();
@@ -377,7 +345,7 @@ export function useArchiveState() {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [closeContextMenu, spotlightItem, undoLastMove]);
+  }, [closeContextMenu, undoLastMove]);
 
   return {
     manifest,
@@ -394,8 +362,6 @@ export function useArchiveState() {
     folderStats,
     watchlistVisible,
     contextMenu,
-    spotlightItem,
-    setSpotlightItem,
     draggedItem,
     setDraggedItem,
     toast,
@@ -407,8 +373,6 @@ export function useArchiveState() {
     closeContextMenu,
     movePoster,
     undoLastMove,
-    savePosterMeta,
-    pickRandomPoster,
     exportBackup,
     importBackup,
     resetAllRankings,

@@ -57,7 +57,7 @@ html[data-tone="violet"] {
 
 @layer base {
   :root {
-    --font-brand: 'Syne', sans-serif;
+    --font-brand: 'Outfit', sans-serif;
     --font-display: 'Cinzel', Georgia, serif;
     --font-heading: 'Space Grotesk', system-ui, sans-serif;
     --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
@@ -121,12 +121,34 @@ html[data-tone="violet"] {
   animation: posterShimmer 1.5s ease-in-out infinite;
 }
 
-/* Smooth accent hover aura for default cards (Watchlist) */
+/* Crisp accent hover aura for Watchlist cards (no parent scale / no blur) */
 .card-accent-hover:hover {
   border-color: var(--accent-ring);
   box-shadow:
-    0 18px 36px -12px rgba(0, 0, 0, 0.9),
-    0 0 24px -6px var(--accent-soft);
+    0 14px 28px -10px rgba(0, 0, 0, 0.9),
+    0 0 20px -6px var(--accent-soft);
+}
+
+/* Zero-stutter CSS grid collapse/expand for Watchlist */
+.watchlist-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin-bottom: 0;
+  transition:
+    grid-template-rows 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 240ms ease,
+    margin-bottom 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.watchlist-collapse.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-bottom: 48px;
+}
+
+.watchlist-collapse > .watchlist-inner {
+  overflow: hidden;
 }
 
 /* Minimal dark scrollbar */

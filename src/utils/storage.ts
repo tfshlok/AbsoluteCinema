@@ -44,12 +44,6 @@ export function saveArchiveState(state: ArchiveStateMap): void {
   }
 }
 
-/**
- * Reads a poster's record cleanly across:
- * 1) Current namespaced key (`shows/breaking-bad.webp`)
- * 2) Prior extension keys in same folder (`shows/breaking-bad.png`)
- * 3) Legacy v1 un-namespaced filename keys (`breaking-bad.png`)
- */
 export function getPosterRecord(
   state: ArchiveStateMap,
   folderKey: FolderKey,
@@ -97,22 +91,11 @@ export function applyPosterPlacement(
   target: PlacementId,
 ): ArchiveStateMap {
   const itemKey = makeItemKey(folderKey, filename);
-  const existing = getPosterRecord(state, folderKey, filename);
 
   const nextRecord: PosterRecord =
     target === 'unwatched'
-      ? {
-          ...existing,
-          status: 'unwatched',
-          tier: null,
-          updatedAt: Date.now(),
-        }
-      : {
-          ...existing,
-          status: 'watched',
-          tier: target as TierId,
-          updatedAt: Date.now(),
-        };
+      ? { status: 'unwatched', tier: null, updatedAt: Date.now() }
+      : { status: 'watched', tier: target as TierId, updatedAt: Date.now() };
 
   const nextState: ArchiveStateMap = {
     ...state,
@@ -121,34 +104,12 @@ export function applyPosterPlacement(
 
   const stem = stripExt(filename);
   for (const key of Object.keys(nextState)) {
-    if (key !== itemKey && (key.startsWith(`${folderKey}/${stem}.`) || (!key.includes('/') && stripExt(key) === stem))) {
+    if (
+      key !== itemKey &&
+      (key.startsWith(`${folderKey}/${stem}.`) || (!key.includes('/') && stripExt(key) === stem))
+    ) {
       delete nextState[key];
     }
-  }
-
-  return nextState;
-}
-
-export function updatePosterMeta(
-  state: ArchiveStateMap,
-  folderKey: FolderKey,
-  filename: string,
-  patch: Pick<PosterRecord, 'note' | 'rating'>,
-): ArchiveStateMap {
-  const itemKey = makeItemKey(folderKey, filename);
-  const existing = getPosterRecord(state, folderKey, filename);
-
-  const nextState: ArchiveStateMap = {
-    ...state,
-    [itemKey]: {
-      ...existing,
-      ...patch,
-      updatedAt: Date.now(),
-    },
-  };
-
-  if (filename in nextState) {
-    delete nextState[filename];
   }
 
   return nextState;

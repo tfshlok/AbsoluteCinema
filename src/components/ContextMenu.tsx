@@ -29,26 +29,15 @@ export function ContextMenu({
       }
     };
 
-    const handleKeyDown = (e: KeyboardEvent) => {
-      const matched = PLACEMENT_OPTIONS.find((opt) => opt.shortcut === e.key);
-      if (matched) {
-        e.preventDefault();
-        onSelectPlacement(matched.id);
-        onClose();
-      }
-    };
-
     const handleScroll = () => onClose();
 
     window.addEventListener('mousedown', handleMouseDown);
-    window.addEventListener('keydown', handleKeyDown);
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => {
       window.removeEventListener('mousedown', handleMouseDown);
-      window.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('scroll', handleScroll);
     };
-  }, [menu.isOpen, onClose, onSelectPlacement]);
+  }, [menu.isOpen, onClose]);
 
   const title = menu.file ? formatPosterTitle(menu.file) : '';
 
@@ -62,7 +51,7 @@ export function ContextMenu({
           exit={{ opacity: 0, scale: 0.95, y: -4 }}
           transition={{ duration: 0.14, ease: [0.22, 1, 0.36, 1] }}
           style={{ left: menu.x, top: menu.y }}
-          className="fixed z-50 w-60 overflow-hidden rounded-2xl border border-white/12 bg-[#0b0b0d] p-1.5 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.95)]"
+          className="fixed z-50 w-56 overflow-hidden rounded-2xl border border-white/12 bg-[#0b0b0d] p-1.5 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.95)]"
           onContextMenu={(e) => e.preventDefault()}
         >
           <div className="border-b border-white/[0.07] px-3 py-2">
@@ -83,7 +72,7 @@ export function ContextMenu({
                     onSelectPlacement(option.id);
                     onClose();
                   }}
-                  className={`group flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-xs font-medium transition cursor-pointer ${
+                  className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-xs font-medium transition cursor-pointer ${
                     isSelected
                       ? 'bg-white/[0.1] text-white'
                       : 'text-zinc-300 hover:bg-white/[0.06] hover:text-white'
@@ -94,14 +83,7 @@ export function ContextMenu({
                     <span>{option.label}</span>
                   </span>
 
-                  <span className="flex items-center gap-2">
-                    {isSelected && (
-                      <Check className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} />
-                    )}
-                    <kbd className="font-mono-tech rounded bg-white/[0.06] px-1.5 py-0.5 text-[10px] text-zinc-500 group-hover:text-zinc-300">
-                      {option.shortcut}
-                    </kbd>
-                  </span>
+                  {isSelected && <Check className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} />}
                 </button>
               );
             })}

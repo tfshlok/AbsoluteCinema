@@ -16,6 +16,7 @@ export const FOLDER_KEYS = [
   'anime',
   'animemovies',
   'manhwa',
+  'games',
 ];
 
 const IMAGE_EXTENSIONS = new Set(['.png', '.jpg', '.jpeg', '.webp', '.avif']);

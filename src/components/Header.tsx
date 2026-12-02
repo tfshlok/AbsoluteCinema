@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Database, Download, Search, Shuffle, Trash2, Upload, X } from 'lucide-react';
+import { Database, Download, Search, Trash2, Upload, X } from 'lucide-react';
 import { CATEGORIES, TONE_OPTIONS } from '../constants/archive';
 import type { CategoryId, ToneId } from '../types/archive';
 
@@ -12,8 +12,6 @@ interface HeaderProps {
   onSelectCategory: (category: CategoryId) => void;
   searchQuery: string;
   onSearchChange: (value: string) => void;
-  onRandomPick: () => void;
-  canRandomPick: boolean;
   onExport: () => void;
   onImport: (file: File) => void;
   onResetAll: () => void;
@@ -27,8 +25,6 @@ export function Header({
   onSelectCategory,
   searchQuery,
   onSearchChange,
-  onRandomPick,
-  canRandomPick,
   onExport,
   onImport,
   onResetAll,
@@ -76,31 +72,25 @@ export function Header({
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 bg-gradient-to-b from-[#050505]/95 via-[#050505]/85 to-[#050505]/65 backdrop-blur-md">
-      <div className="mx-auto flex w-[min(94%,1600px)] flex-col gap-3.5 py-4 sm:py-5 xl:flex-row xl:items-center xl:justify-between xl:gap-6">
-        {/* Brand */}
+    <header className="sticky top-0 z-40 bg-gradient-to-b from-[#050505]/95 via-[#050505]/88 to-[#050505]/70 backdrop-blur-md">
+      <div className="mx-auto flex w-[min(94%,1600px)] flex-col gap-4 py-5 xl:flex-row xl:items-center xl:justify-between xl:gap-8">
+        {/* Brand (larger crisp Mahoraga wheel with zero blur, Outfit title) */}
         <div className="flex items-center justify-between gap-4">
           <button
             type="button"
             onClick={() => setWheelSpins((s) => s + 1)}
-            className="group flex shrink-0 items-center gap-3.5 text-left focus:outline-none cursor-pointer"
+            className="flex shrink-0 items-center gap-3.5 text-left focus:outline-none cursor-pointer"
             title="The Archive"
           >
-            <div className="relative flex h-11 w-11 shrink-0 items-center justify-center">
-              <div
-                className="absolute inset-0 rounded-full opacity-20 blur-md transition-opacity duration-300 group-hover:opacity-45"
-                style={{ backgroundColor: 'var(--accent)' }}
-              />
-              <motion.img
-                src="./assets/mahoraga.png"
-                alt="Mahoraga Wheel"
-                animate={{ rotate: wheelSpins * 180 }}
-                whileHover={{ rotate: wheelSpins * 180 + 360 }}
-                transition={{ type: 'spring', stiffness: 90, damping: 14 }}
-                className="relative h-11 w-11 object-contain opacity-95 transition-opacity group-hover:opacity-100"
-              />
-            </div>
-            <span className="font-brand whitespace-nowrap text-[1.65rem] font-extrabold tracking-[-0.04em] text-white sm:text-[1.85rem]">
+            <motion.img
+              src="./assets/mahoraga.png"
+              alt="Mahoraga Wheel"
+              animate={{ rotate: wheelSpins * 180 }}
+              whileHover={{ rotate: wheelSpins * 180 + 360 }}
+              transition={{ type: 'spring', stiffness: 85, damping: 14 }}
+              className="h-12 w-12 shrink-0 object-contain sm:h-13 sm:w-13"
+            />
+            <span className="font-brand whitespace-nowrap text-[1.9rem] font-bold tracking-[-0.03em] text-white sm:text-[2.15rem]">
               The Archive
             </span>
           </button>
@@ -128,10 +118,10 @@ export function Header({
           </div>
         </div>
 
-        {/* Category Navigation (generous spacing, sleek pill indicator, zero counts) */}
+        {/* Category Navigation (larger tabs with animated underline) */}
         <nav
           aria-label="Categories"
-          className="flex items-center gap-1.5 overflow-x-auto pb-1 xl:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex items-center gap-3 overflow-x-auto pb-1 sm:gap-5 xl:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {CATEGORIES.map((category) => {
             const isActive = currentCategory === category.id;
@@ -140,29 +130,26 @@ export function Header({
                 key={category.id}
                 type="button"
                 onClick={() => handleCategoryClick(category.id)}
-                className={`font-heading relative shrink-0 rounded-full px-4 py-2 text-[15px] font-medium tracking-wide transition-colors duration-200 cursor-pointer ${
-                  isActive ? 'text-white' : 'text-zinc-400 hover:text-zinc-100'
+                className={`font-heading relative shrink-0 px-2 py-2 text-[15px] font-semibold tracking-wide transition-colors duration-200 sm:text-base cursor-pointer ${
+                  isActive ? 'text-white' : 'text-zinc-500 hover:text-zinc-200'
                 }`}
               >
+                <span className="relative z-10 whitespace-nowrap">{category.label}</span>
                 {isActive && (
                   <motion.span
-                    layoutId="activeNavPill"
-                    transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                    className="absolute inset-0 rounded-full border"
-                    style={{
-                      backgroundColor: 'var(--accent-soft)',
-                      borderColor: 'var(--accent-ring)',
-                    }}
+                    layoutId="activeNavUnderline"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    className="absolute inset-x-2 bottom-0 h-[2px] rounded-full"
+                    style={{ backgroundColor: 'var(--accent)' }}
                   />
                 )}
-                <span className="relative z-10 whitespace-nowrap">{category.label}</span>
               </button>
             );
           })}
         </nav>
 
-        {/* Right Controls: Search + Random + Backup + Selectable Accent Dots */}
-        <div className="flex items-center gap-3">
+        {/* Right Controls: Search + Backup + Selectable Accent Dots */}
+        <div className="flex items-center gap-3.5">
           <div className="relative flex-1 sm:w-52 sm:flex-initial">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500" />
             <input
@@ -184,19 +171,6 @@ export function Header({
               </button>
             )}
           </div>
-
-          <motion.button
-            type="button"
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.96 }}
-            onClick={onRandomPick}
-            disabled={!canRandomPick}
-            className="flex h-9 items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.03] px-3.5 text-xs font-medium text-zinc-200 transition hover:border-white/35 hover:bg-white/[0.07] hover:text-white disabled:cursor-not-allowed disabled:opacity-35 cursor-pointer"
-            title="Pick a random unwatched title"
-          >
-            <Shuffle className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} />
-            <span className="hidden sm:inline">Random</span>
-          </motion.button>
 
           {/* Backup dropdown */}
           <div ref={dataMenuRef} className="relative">

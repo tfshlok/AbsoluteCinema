@@ -5,7 +5,6 @@ import { AmbientBackground } from './components/AmbientBackground';
 import { ContextMenu } from './components/ContextMenu';
 import { ControlsBar } from './components/ControlsBar';
 import { Header } from './components/Header';
-import { SpotlightModal } from './components/SpotlightModal';
 import { TierSection } from './components/TierSection';
 import { ToastBanner } from './components/ToastBanner';
 import { WatchlistSection } from './components/WatchlistSection';
@@ -22,13 +21,10 @@ export function App() {
     activeFolderKey,
     searchQuery,
     setSearchQuery,
-    filteredFiles,
     groupedPosters,
     folderStats,
     watchlistVisible,
     contextMenu,
-    spotlightItem,
-    setSpotlightItem,
     draggedItem,
     setDraggedItem,
     toast,
@@ -40,12 +36,9 @@ export function App() {
     closeContextMenu,
     movePoster,
     undoLastMove,
-    savePosterMeta,
-    pickRandomPoster,
     exportBackup,
     importBackup,
     resetAllRankings,
-    getRecord,
     getPlacement,
   } = useArchiveState();
 
@@ -72,11 +65,6 @@ export function App() {
     openContextMenu(e.clientX, e.clientY, folderKey, file);
   };
 
-  const handleOpenSpotlight = (folderKey: FolderKey, file: string) => {
-    closeContextMenu();
-    setSpotlightItem({ folderKey, file });
-  };
-
   const handleDropOnTarget = (target: PlacementId) => {
     if (!draggedItem) return;
     movePoster(draggedItem.folderKey, draggedItem.file, target);
@@ -85,14 +73,6 @@ export function App() {
 
   const contextCurrentPlacement = contextMenu.isOpen
     ? getPlacement(contextMenu.folderKey, contextMenu.file)
-    : 'unwatched';
-
-  const spotlightRecord = spotlightItem
-    ? getRecord(spotlightItem.folderKey, spotlightItem.file)
-    : null;
-
-  const spotlightPlacement = spotlightItem
-    ? getPlacement(spotlightItem.folderKey, spotlightItem.file)
     : 'unwatched';
 
   return (
@@ -108,8 +88,6 @@ export function App() {
           onSelectCategory={selectCategory}
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
-          onRandomPick={pickRandomPoster}
-          canRandomPick={filteredFiles.length > 0}
           onExport={exportBackup}
           onImport={importBackup}
           onResetAll={resetAllRankings}
@@ -139,9 +117,7 @@ export function App() {
                 totalFolderFiles={folderStats.total}
                 searchQuery={searchQuery}
                 isDraggingAny={Boolean(draggedItem)}
-                getRecord={getRecord}
                 onContextMenu={handleOpenContextMenu}
-                onOpenSpotlight={handleOpenSpotlight}
                 onDragStartItem={(folderKey, file) => setDraggedItem({ folderKey, file })}
                 onDragEndItem={() => setDraggedItem(null)}
                 onDropPoster={handleDropOnTarget}
@@ -155,9 +131,7 @@ export function App() {
                     folderKey={activeFolderKey}
                     files={groupedPosters.byTier[tier.id]}
                     isDraggingAny={Boolean(draggedItem)}
-                    getRecord={getRecord}
                     onContextMenu={handleOpenContextMenu}
-                    onOpenSpotlight={handleOpenSpotlight}
                     onDragStartItem={(folderKey, file) => setDraggedItem({ folderKey, file })}
                     onDragEndItem={() => setDraggedItem(null)}
                     onDropPoster={handleDropOnTarget}
@@ -177,19 +151,6 @@ export function App() {
             }
           }}
           onClose={closeContextMenu}
-        />
-
-        <SpotlightModal
-          item={spotlightItem}
-          allFiles={filteredFiles}
-          record={spotlightRecord}
-          currentPlacement={spotlightPlacement}
-          onClose={() => setSpotlightItem(null)}
-          onNavigate={(file) =>
-            setSpotlightItem((prev) => (prev ? { ...prev, file } : null))
-          }
-          onMove={movePoster}
-          onSaveMeta={savePosterMeta}
         />
 
         <ToastBanner
