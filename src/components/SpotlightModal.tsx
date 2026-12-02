@@ -71,35 +71,34 @@ export function SpotlightModal({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.22 }}
+          transition={{ duration: 0.18 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-xl sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-md sm:p-6"
         >
           <motion.div
             key={`${item.folderKey}/${item.file}`}
             role="dialog"
             aria-modal="true"
             aria-label={formatPosterTitle(item.file)}
-            initial={{ opacity: 0, scale: 0.94, y: 16 }}
+            initial={{ opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 12 }}
-            transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+            exit={{ opacity: 0, scale: 0.96, y: 8 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative grid w-full max-w-3xl grid-cols-1 overflow-hidden rounded-3xl border border-white/12 bg-[#0c0c12]/95 shadow-[0_32px_90px_-16px_rgba(0,0,0,0.9)] md:grid-cols-[290px_1fr]"
+            className="relative grid w-full max-w-3xl grid-cols-1 overflow-hidden rounded-3xl border border-white/12 bg-[#0a0a0c] shadow-[0_32px_90px_-16px_rgba(0,0,0,0.95)] md:grid-cols-[280px_1fr]"
           >
-            {/* Close & Nav controls */}
             <button
               type="button"
               onClick={onClose}
-              className="absolute right-4 top-4 z-20 flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-black/50 text-zinc-300 transition hover:border-white/25 hover:bg-white/10 hover:text-white cursor-pointer"
+              className="absolute right-4 top-4 z-20 flex h-8 w-8 items-center justify-center rounded-full border border-white/12 bg-black/60 text-zinc-300 transition hover:border-white/30 hover:text-white cursor-pointer"
               aria-label="Close"
             >
               <X className="h-4 w-4" />
             </button>
 
             {/* Left: Poster artwork */}
-            <div className="relative flex items-center justify-center bg-black/50 p-6 md:p-7">
-              <div className="relative aspect-[2/3] w-48 overflow-hidden rounded-2xl border border-white/15 shadow-[0_24px_60px_-10px_rgba(139,92,246,0.35)] md:w-full">
+            <div className="flex items-center justify-center bg-black/40 p-6 md:p-7">
+              <div className="aspect-[2/3] w-48 overflow-hidden rounded-2xl border border-white/12 shadow-2xl md:w-full">
                 <img
                   src={getPosterImageUrl(item.folderKey, item.file)}
                   alt={formatPosterTitle(item.file)}
@@ -111,23 +110,18 @@ export function SpotlightModal({
             {/* Right: Info, Tier Picker, Score & Note */}
             <div className="flex flex-col justify-between p-6 md:p-7">
               <div>
-                <div className="flex items-center gap-2 pr-8">
-                  <span className="font-mono-tech rounded-full border border-violet-400/30 bg-violet-500/15 px-2.5 py-0.5 text-[10px] uppercase tracking-[0.18em] text-violet-300">
-                    {item.folderKey}
-                  </span>
-                  <span className="font-mono-tech truncate text-[11px] text-zinc-500">
-                    {item.file}
-                  </span>
-                </div>
+                <span className="font-mono-tech inline-block rounded-full border border-white/10 px-2.5 py-0.5 text-[10px] uppercase tracking-[0.18em] text-zinc-400">
+                  {item.folderKey}
+                </span>
 
-                <h2 className="font-display mt-3 text-2xl font-bold leading-tight text-white sm:text-3xl">
+                <h2 className="font-display mt-3 pr-8 text-2xl font-bold leading-tight text-white sm:text-3xl">
                   {formatPosterTitle(item.file)}
                 </h2>
 
                 {/* Tier Selection Pills */}
                 <div className="mt-6">
                   <div className="font-mono-tech mb-2.5 text-[10px] uppercase tracking-[0.2em] text-zinc-500">
-                    Tier Placement (Keys 1–5)
+                    Tier Placement
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {PLACEMENT_OPTIONS.map((option) => {
@@ -139,8 +133,8 @@ export function SpotlightModal({
                           onClick={() => onMove(item.folderKey, item.file, option.id)}
                           className={`flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium transition cursor-pointer ${
                             active
-                              ? 'border-violet-400/60 bg-violet-500/25 text-white shadow-[0_0_20px_-4px_rgba(139,92,246,0.5)]'
-                              : 'border-white/10 bg-white/[0.03] text-zinc-300 hover:border-white/25 hover:bg-white/[0.07] hover:text-white'
+                              ? 'border-white/50 bg-white/[0.12] text-white'
+                              : 'border-white/10 bg-transparent text-zinc-400 hover:border-white/25 hover:text-white'
                           }`}
                         >
                           <span className={`h-2 w-2 rounded-full ${option.dotColor}`} />
@@ -155,7 +149,7 @@ export function SpotlightModal({
                 <div className="mt-6">
                   <div className="mb-2 flex items-center justify-between">
                     <span className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-zinc-500">
-                      Personal Rating
+                      Rating
                     </span>
                     {record.rating ? (
                       <button
@@ -187,8 +181,8 @@ export function SpotlightModal({
                           }
                           className={`flex h-8 w-8 items-center justify-center rounded-lg border text-xs font-semibold transition cursor-pointer ${
                             active
-                              ? 'border-amber-400/60 bg-amber-400/20 text-amber-200'
-                              : 'border-white/[0.08] bg-white/[0.03] text-zinc-400 hover:border-white/20 hover:text-white'
+                              ? 'border-amber-400/60 bg-amber-400/15 text-amber-200'
+                              : 'border-white/[0.08] bg-transparent text-zinc-400 hover:border-white/25 hover:text-white'
                           }`}
                         >
                           {num === 10 ? (
@@ -208,7 +202,7 @@ export function SpotlightModal({
                 {/* Quick Note */}
                 <div className="mt-5">
                   <label className="font-mono-tech mb-1.5 block text-[10px] uppercase tracking-[0.2em] text-zinc-500">
-                    Personal Note
+                    Note
                   </label>
                   <textarea
                     rows={2}
@@ -220,31 +214,28 @@ export function SpotlightModal({
                         rating: record.rating,
                       })
                     }
-                    placeholder="Thoughts, favorite arc, episode, rewatch note..."
-                    className="w-full resize-none rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-2 text-xs text-zinc-200 placeholder:text-zinc-600 focus:border-violet-400/50 focus:outline-none"
+                    placeholder="Thoughts, favorite arc, rewatch note..."
+                    className="w-full resize-none rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-xs text-zinc-200 placeholder:text-zinc-600 focus:border-white/30 focus:outline-none"
                   />
                 </div>
               </div>
 
-              {/* Prev / Next Footer */}
+              {/* Prev / Next Footer (no counts) */}
               <div className="mt-6 flex items-center justify-between border-t border-white/[0.06] pt-4">
                 <button
                   type="button"
                   disabled={!hasPrev}
                   onClick={() => hasPrev && onNavigate(allFiles[currentIndex - 1])}
-                  className="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-zinc-300 transition hover:bg-white/[0.08] disabled:cursor-not-allowed disabled:opacity-30 cursor-pointer"
+                  className="flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-1.5 text-xs text-zinc-300 transition hover:border-white/30 disabled:cursor-not-allowed disabled:opacity-30 cursor-pointer"
                 >
                   <ChevronLeft className="h-3.5 w-3.5" />
                   <span>Prev</span>
                 </button>
-                <span className="font-mono-tech text-[11px] text-zinc-500">
-                  {currentIndex >= 0 ? `${currentIndex + 1} / ${allFiles.length}` : ''}
-                </span>
                 <button
                   type="button"
                   disabled={!hasNext}
                   onClick={() => hasNext && onNavigate(allFiles[currentIndex + 1])}
-                  className="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-zinc-300 transition hover:bg-white/[0.08] disabled:cursor-not-allowed disabled:opacity-30 cursor-pointer"
+                  className="flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-1.5 text-xs text-zinc-300 transition hover:border-white/30 disabled:cursor-not-allowed disabled:opacity-30 cursor-pointer"
                 >
                   <span>Next</span>
                   <ChevronRight className="h-3.5 w-3.5" />

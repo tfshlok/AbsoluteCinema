@@ -14,8 +14,9 @@ import type { FolderKey, PlacementId } from './types/archive';
 
 export function App() {
   const {
-    manifest,
     tiers,
+    tone,
+    setTone,
     currentCategory,
     currentRegion,
     activeFolderKey,
@@ -49,11 +50,16 @@ export function App() {
   } = useArchiveState();
 
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
     const onScroll = () => {
+      const doc = document.documentElement;
+      const total = doc.scrollHeight - window.innerHeight;
+      setScrollProgress(total > 0 ? window.scrollY / total : 0);
       setShowScrollTop(window.scrollY > 420);
     };
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -91,11 +97,13 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen text-[#f5f5f7]">
-        <AmbientBackground />
+      <div className="relative min-h-screen text-[#f4f4f5]">
+        <AmbientBackground tone={tone} />
 
         <Header
-          manifest={manifest}
+          tone={tone}
+          onChangeTone={setTone}
+          scrollProgress={scrollProgress}
           currentCategory={currentCategory}
           onSelectCategory={selectCategory}
           searchQuery={searchQuery}
@@ -114,16 +122,15 @@ export function App() {
             onSelectRegion={selectRegion}
             watchlistVisible={watchlistVisible}
             onToggleWatchlist={toggleWatchlist}
-            stats={folderStats}
           />
 
           <AnimatePresence mode="wait">
             <motion.div
               key={activeFolderKey}
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
             >
               <WatchlistSection
                 visible={watchlistVisible}
@@ -140,7 +147,7 @@ export function App() {
                 onDropPoster={handleDropOnTarget}
               />
 
-              <div className="flex flex-col gap-8">
+              <div className="flex flex-col gap-12">
                 {tiers.map((tier) => (
                   <TierSection
                     key={tier.id}
@@ -191,7 +198,6 @@ export function App() {
           onDismiss={dismissToast}
         />
 
-        {/* Scroll to top floating button */}
         <AnimatePresence>
           {showScrollTop && (
             <motion.button
@@ -199,11 +205,9 @@ export function App() {
               initial={{ opacity: 0, scale: 0.85, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.85, y: 10 }}
-              whileHover={{ scale: 1.08 }}
-              whileTap={{ scale: 0.94 }}
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
               aria-label="Scroll to top"
-              className="fixed bottom-5 left-5 z-40 flex h-10 w-10 items-center justify-center rounded-full border border-white/12 bg-[#111119]/90 text-zinc-300 shadow-xl backdrop-blur-xl transition hover:border-violet-400/50 hover:text-white cursor-pointer"
+              className="fixed bottom-5 left-5 z-40 flex h-10 w-10 items-center justify-center rounded-full border border-white/12 bg-[#0b0b0d] text-zinc-300 shadow-xl transition hover:border-white/35 hover:text-white cursor-pointer"
             >
               <ArrowUp className="h-4 w-4" />
             </motion.button>

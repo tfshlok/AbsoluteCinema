@@ -53,42 +53,30 @@ export function TierSection({
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
-      className={`grid grid-cols-1 gap-6 rounded-2xl border p-5 transition-all duration-300 lg:grid-cols-[260px_1fr] lg:gap-10 lg:p-6 ${
-        isDragOver
-          ? tier.dropHighlight
-          : isDraggingAny
-            ? 'border-dashed border-white/[0.12] bg-white/[0.015]'
-            : 'border-white/[0.04] bg-white/[0.012]'
+      className={`grid grid-cols-1 gap-6 py-4 transition-all duration-200 lg:grid-cols-[240px_1fr] lg:gap-12 ${
+        isDragOver ? `rounded-xl px-4 ${tier.dropHighlight}` : ''
       }`}
     >
-      {/* Left Sticky Tier Header */}
+      {/* Left Sticky Tier Heading (open minimal editorial style, zero counts) */}
       <div className="lg:sticky lg:top-24 lg:self-start">
         <div className="flex items-center gap-2">
           <span className={`h-2 w-2 rounded-full ${tier.dotColor}`} />
-          <span className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-zinc-400">
+          <span className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-zinc-500">
             {tier.subtitle}
           </span>
         </div>
 
-        <h2 className="font-display mt-2.5 text-3xl font-semibold leading-[0.95] tracking-tight text-white sm:text-4xl lg:text-[2.65rem]">
+        <h2 className="font-display mt-2 text-3xl font-semibold leading-[0.94] tracking-tight text-white sm:text-4xl">
           {tier.title}
         </h2>
 
-        <div className={`mt-4 h-px w-full bg-gradient-to-r ${tier.accentLine}`} />
-
-        <div className="mt-3 flex items-center gap-2">
-          <span
-            className={`font-mono-tech inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${tier.badgeBg} ${tier.badgeText}`}
-          >
-            {files.length} {files.length === 1 ? 'title' : 'titles'}
-          </span>
-        </div>
+        <div className={`mt-3.5 h-px w-full bg-gradient-to-r ${tier.accentLine}`} />
       </div>
 
-      {/* Right Poster Grid */}
+      {/* Right Poster Grid (no container box) */}
       <div>
         {files.length > 0 ? (
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(108px,1fr))] gap-3.5 sm:grid-cols-[repeat(auto-fill,minmax(124px,1fr))]">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(108px,1fr))] gap-3.5 sm:grid-cols-[repeat(auto-fill,minmax(122px,1fr))]">
             {files.map((file) => (
               <PosterCard
                 key={`${folderKey}/${file}`}
@@ -106,15 +94,19 @@ export function TierSection({
           </div>
         ) : (
           <div
-            className={`flex min-h-[120px] items-center justify-center rounded-xl border border-dashed px-4 text-center text-xs transition-colors ${
+            className={`flex min-h-[88px] items-center text-xs transition-colors ${
               isDragOver
-                ? 'border-white/30 text-zinc-200'
-                : 'border-white/[0.06] text-zinc-600'
+                ? 'text-zinc-200'
+                : isDraggingAny
+                  ? 'text-zinc-500'
+                  : 'text-zinc-700'
             }`}
           >
             {isDragOver
-              ? `Drop to rank as ${tier.title}`
-              : `Right-click or drag posters here to place in ${tier.title}`}
+              ? `Drop to move into ${tier.title}`
+              : isDraggingAny
+                ? `Drag here for ${tier.title}`
+                : '—'}
           </div>
         )}
       </div>

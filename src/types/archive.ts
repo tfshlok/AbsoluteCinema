@@ -1,3 +1,5 @@
+export type ToneId = 'mono' | 'amber' | 'crimson' | 'emerald' | 'cyan' | 'violet';
+
 export type CategoryId =
   | 'movies'
   | 'animated'

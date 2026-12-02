@@ -3,6 +3,7 @@ import rawManifest from '../data/posters.json';
 import {
   CATEGORIES,
   TIERS,
+  TONE_OPTIONS,
   getCategoryTotalCount,
   resolveFolderKey,
 } from '../constants/archive';
@@ -17,6 +18,7 @@ import type {
   RegionId,
   TierId,
   ToastMessage,
+  ToneId,
 } from '../types/archive';
 import { formatPosterTitle, getPlacementLabel } from '../utils/format';
 import {
@@ -53,8 +55,17 @@ function getInitialRegion(): RegionId {
   return prefs.lastRegion === 'indian' ? 'indian' : 'global';
 }
 
+function getInitialTone(): ToneId {
+  const prefs = loadUiPrefs();
+  if (prefs.tone && TONE_OPTIONS.some((t) => t.id === prefs.tone)) {
+    return prefs.tone;
+  }
+  return 'mono';
+}
+
 export function useArchiveState() {
   const [archiveState, setArchiveState] = useState<ArchiveStateMap>(() => loadArchiveState());
+  const [tone, setTone] = useState<ToneId>(getInitialTone);
   const [currentCategory, setCurrentCategory] = useState<CategoryId>(getInitialCategory);
   const [currentRegion, setCurrentRegion] = useState<RegionId>(getInitialRegion);
   const [searchQuery, setSearchQuery] = useState('');
@@ -161,12 +172,17 @@ export function useArchiveState() {
   }, [archiveState]);
 
   useEffect(() => {
+    document.documentElement.setAttribute('data-tone', tone);
+  }, [tone]);
+
+  useEffect(() => {
     saveUiPrefs({
       lastCategory: currentCategory,
       lastRegion: currentRegion,
       watchlistOpen: manualWatchlistOverride ?? undefined,
+      tone,
     });
-  }, [currentCategory, currentRegion, manualWatchlistOverride]);
+  }, [currentCategory, currentRegion, manualWatchlistOverride, tone]);
 
   const showToast = useCallback((title: string, targetLabel: string, canUndo: boolean) => {
     if (toastTimerRef.current) {
@@ -366,6 +382,8 @@ export function useArchiveState() {
   return {
     manifest,
     tiers: TIERS,
+    tone,
+    setTone,
     currentCategory,
     currentRegion,
     activeFolderKey,

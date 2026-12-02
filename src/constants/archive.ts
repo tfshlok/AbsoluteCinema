@@ -1,4 +1,19 @@
-import type { CategoryId, FolderKey, PlacementId, RegionId, TierId } from '../types/archive';
+import type { CategoryId, FolderKey, PlacementId, RegionId, TierId, ToneId } from '../types/archive';
+
+export interface ToneOption {
+  id: ToneId;
+  label: string;
+  hex: string;
+}
+
+export const TONE_OPTIONS: ToneOption[] = [
+  { id: 'mono', label: 'White', hex: '#f4f4f5' },
+  { id: 'amber', label: 'Gold', hex: '#f59e0b' },
+  { id: 'crimson', label: 'Crimson', hex: '#f43f5e' },
+  { id: 'emerald', label: 'Emerald', hex: '#10b981' },
+  { id: 'cyan', label: 'Cyan', hex: '#38bdf8' },
+  { id: 'violet', label: 'Violet', hex: '#8b5cf6' },
+];
 
 export interface CategoryConfig {
   id: CategoryId;
@@ -12,8 +27,6 @@ export interface TierConfig {
   subtitle: string;
   shortcut: string;
   dotColor: string;
-  badgeBg: string;
-  badgeText: string;
   hoverBorder: string;
   hoverGlow: string;
   accentLine: string;
@@ -38,54 +51,46 @@ export const TIERS: TierConfig[] = [
   {
     id: 'absolute-cinema',
     title: 'Absolute Cinema',
-    subtitle: 'Masterpiece • S-Tier',
+    subtitle: 'S-Tier',
     shortcut: '2',
     dotColor: 'bg-amber-400',
-    badgeBg: 'bg-amber-500/15 border-amber-400/30',
-    badgeText: 'text-amber-300',
-    hoverBorder: 'hover:border-amber-400/45',
-    hoverGlow: 'hover:shadow-[0_12px_36px_-8px_rgba(251,191,36,0.28)]',
-    accentLine: 'from-amber-400/70 via-violet-400/40 to-transparent',
-    dropHighlight: 'border-amber-400/60 bg-amber-500/[0.06] shadow-[0_0_40px_-10px_rgba(251,191,36,0.25)]',
+    hoverBorder: 'hover:border-amber-400/50',
+    hoverGlow: 'hover:shadow-[0_10px_28px_-8px_rgba(251,191,36,0.28)]',
+    accentLine: 'from-amber-400/70 via-amber-400/20 to-transparent',
+    dropHighlight: 'bg-amber-500/[0.04] ring-1 ring-amber-400/45',
   },
   {
     id: 'peak-fiction',
     title: 'Peak Fiction',
-    subtitle: 'Exceptional • A-Tier',
+    subtitle: 'A-Tier',
     shortcut: '3',
     dotColor: 'bg-violet-400',
-    badgeBg: 'bg-violet-500/15 border-violet-400/30',
-    badgeText: 'text-violet-300',
     hoverBorder: 'hover:border-violet-400/50',
-    hoverGlow: 'hover:shadow-[0_12px_36px_-8px_rgba(139,92,246,0.32)]',
-    accentLine: 'from-violet-400/70 via-fuchsia-400/35 to-transparent',
-    dropHighlight: 'border-violet-400/60 bg-violet-500/[0.06] shadow-[0_0_40px_-10px_rgba(139,92,246,0.3)]',
+    hoverGlow: 'hover:shadow-[0_10px_28px_-8px_rgba(139,92,246,0.3)]',
+    accentLine: 'from-violet-400/70 via-violet-400/20 to-transparent',
+    dropHighlight: 'bg-violet-500/[0.04] ring-1 ring-violet-400/45',
   },
   {
     id: 'watchable',
     title: 'Watchable',
-    subtitle: 'Solid Run • B-Tier',
+    subtitle: 'B-Tier',
     shortcut: '4',
     dotColor: 'bg-sky-400',
-    badgeBg: 'bg-sky-500/15 border-sky-400/30',
-    badgeText: 'text-sky-300',
-    hoverBorder: 'hover:border-sky-400/45',
-    hoverGlow: 'hover:shadow-[0_12px_36px_-8px_rgba(56,189,248,0.25)]',
-    accentLine: 'from-sky-400/65 via-indigo-400/30 to-transparent',
-    dropHighlight: 'border-sky-400/60 bg-sky-500/[0.06] shadow-[0_0_40px_-10px_rgba(56,189,248,0.25)]',
+    hoverBorder: 'hover:border-sky-400/50',
+    hoverGlow: 'hover:shadow-[0_10px_28px_-8px_rgba(56,189,248,0.26)]',
+    accentLine: 'from-sky-400/65 via-sky-400/20 to-transparent',
+    dropHighlight: 'bg-sky-500/[0.04] ring-1 ring-sky-400/45',
   },
   {
     id: 'waste-of-time',
     title: 'Waste Of Time',
-    subtitle: 'Regrettable • D-Tier',
+    subtitle: 'D-Tier',
     shortcut: '5',
     dotColor: 'bg-rose-400',
-    badgeBg: 'bg-rose-500/15 border-rose-400/30',
-    badgeText: 'text-rose-300',
-    hoverBorder: 'hover:border-rose-400/45',
-    hoverGlow: 'hover:shadow-[0_12px_36px_-8px_rgba(244,63,94,0.25)]',
-    accentLine: 'from-rose-400/65 via-red-500/25 to-transparent',
-    dropHighlight: 'border-rose-400/60 bg-rose-500/[0.06] shadow-[0_0_40px_-10px_rgba(244,63,94,0.25)]',
+    hoverBorder: 'hover:border-rose-400/50',
+    hoverGlow: 'hover:shadow-[0_10px_28px_-8px_rgba(244,63,94,0.26)]',
+    accentLine: 'from-rose-400/65 via-rose-400/20 to-transparent',
+    dropHighlight: 'bg-rose-500/[0.04] ring-1 ring-rose-400/45',
   },
 ];
 

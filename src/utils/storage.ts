@@ -1,4 +1,11 @@
-import type { ArchiveStateMap, FolderKey, PlacementId, PosterRecord, TierId } from '../types/archive';
+import type {
+  ArchiveStateMap,
+  FolderKey,
+  PlacementId,
+  PosterRecord,
+  TierId,
+  ToneId,
+} from '../types/archive';
 
 const STORAGE_KEY = 'absoluteCinemaState';
 const UI_PREFS_KEY = 'theArchivePrefs';
@@ -7,10 +14,15 @@ export interface UiPreferences {
   lastCategory?: string;
   lastRegion?: string;
   watchlistOpen?: boolean;
+  tone?: ToneId;
 }
 
 export function makeItemKey(folderKey: FolderKey, filename: string): string {
   return `${folderKey}/${filename}`;
+}
+
+function stripExt(name: string): string {
+  return name.replace(/\.[^/.]+$/, '');
 }
 
 export function loadArchiveState(): ArchiveStateMap {
@@ -33,20 +45,34 @@ export function saveArchiveState(state: ArchiveStateMap): void {
 }
 
 /**
- * Reads a poster's record using namespaced key first, then falls back to legacy
- * un-namespaced filename key from v1 so existing user rankings are never lost.
+ * Reads a poster's record cleanly across:
+ * 1) Current namespaced key (`shows/breaking-bad.webp`)
+ * 2) Prior extension keys in same folder (`shows/breaking-bad.png`)
+ * 3) Legacy v1 un-namespaced filename keys (`breaking-bad.png`)
  */
 export function getPosterRecord(
   state: ArchiveStateMap,
   folderKey: FolderKey,
   filename: string,
 ): PosterRecord {
-  const namespaced = state[makeItemKey(folderKey, filename)];
-  if (namespaced) return namespaced;
+  const exact = state[makeItemKey(folderKey, filename)];
+  if (exact) return exact;
 
-  const legacy = state[filename];
-  if (legacy && (legacy.status === 'watched' || legacy.status === 'unwatched')) {
-    return legacy;
+  const stem = stripExt(filename);
+  const folderPrefix = `${folderKey}/${stem}.`;
+  for (const key of Object.keys(state)) {
+    if (key.startsWith(folderPrefix)) {
+      return state[key];
+    }
+  }
+
+  for (const key of Object.keys(state)) {
+    if (!key.includes('/') && stripExt(key) === stem) {
+      const legacy = state[key];
+      if (legacy && (legacy.status === 'watched' || legacy.status === 'unwatched')) {
+        return legacy;
+      }
+    }
   }
 
   return { status: 'unwatched', tier: null };
@@ -93,9 +119,11 @@ export function applyPosterPlacement(
     [itemKey]: nextRecord,
   };
 
-  // Clean up legacy key if present so it doesn't collide across categories later
-  if (filename in nextState) {
-    delete nextState[filename];
+  const stem = stripExt(filename);
+  for (const key of Object.keys(nextState)) {
+    if (key !== itemKey && (key.startsWith(`${folderKey}/${stem}.`) || (!key.includes('/') && stripExt(key) === stem))) {
+      delete nextState[key];
+    }
   }
 
   return nextState;

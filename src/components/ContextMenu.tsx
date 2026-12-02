@@ -57,21 +57,19 @@ export function ContextMenu({
       {menu.isOpen && (
         <motion.div
           ref={menuRef}
-          initial={{ opacity: 0, scale: 0.92, y: -6 }}
+          initial={{ opacity: 0, scale: 0.94, y: -4 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.94, y: -4 }}
-          transition={{ type: 'spring', stiffness: 420, damping: 28 }}
+          exit={{ opacity: 0, scale: 0.95, y: -4 }}
+          transition={{ duration: 0.14, ease: [0.22, 1, 0.36, 1] }}
           style={{ left: menu.x, top: menu.y }}
-          className="fixed z-50 w-62 overflow-hidden rounded-2xl border border-white/12 bg-[#0e0e15]/95 p-1.5 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.85)] backdrop-blur-2xl"
+          className="fixed z-50 w-60 overflow-hidden rounded-2xl border border-white/12 bg-[#0b0b0d] p-1.5 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.95)]"
           onContextMenu={(e) => e.preventDefault()}
         >
           <div className="border-b border-white/[0.07] px-3 py-2">
             <div className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-zinc-500">
-              Move To Tier
+              Move To
             </div>
-            <div className="mt-0.5 truncate text-xs font-semibold text-zinc-100">
-              {title}
-            </div>
+            <div className="mt-0.5 truncate text-xs font-semibold text-zinc-100">{title}</div>
           </div>
 
           <div className="mt-1 flex flex-col gap-0.5">
@@ -87,8 +85,8 @@ export function ContextMenu({
                   }}
                   className={`group flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-xs font-medium transition cursor-pointer ${
                     isSelected
-                      ? 'bg-violet-500/20 text-white'
-                      : 'text-zinc-300 hover:bg-white/[0.07] hover:text-white'
+                      ? 'bg-white/[0.1] text-white'
+                      : 'text-zinc-300 hover:bg-white/[0.06] hover:text-white'
                   }`}
                 >
                   <span className="flex items-center gap-2.5">
@@ -97,7 +95,9 @@ export function ContextMenu({
                   </span>
 
                   <span className="flex items-center gap-2">
-                    {isSelected && <Check className="h-3.5 w-3.5 text-violet-300" />}
+                    {isSelected && (
+                      <Check className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} />
+                    )}
                     <kbd className="font-mono-tech rounded bg-white/[0.06] px-1.5 py-0.5 text-[10px] text-zinc-500 group-hover:text-zinc-300">
                       {option.shortcut}
                     </kbd>
