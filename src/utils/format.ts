@@ -15,10 +15,11 @@ export function formatPosterTitle(filename: string): string {
 }
 
 /**
- * Builds the relative image URL from folderKey + filename.
+ * Builds the relative image URL from folderKey + filename with build cache-busting.
  */
 export function getPosterImageUrl(folderKey: FolderKey, filename: string): string {
-  return `./assets/posters/${folderKey}/${encodeURIComponent(filename)}`;
+  const version = typeof __BUILD_ID__ !== 'undefined' ? `?v=${__BUILD_ID__}` : '';
+  return `./assets/posters/${folderKey}/${encodeURIComponent(filename)}${version}`;
 }
 
 export function getPlacementLabel(placement: PlacementId): string {

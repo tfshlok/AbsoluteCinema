@@ -69,7 +69,7 @@ function theArchiveAssetsPlugin(): Plugin {
 
         const ext = path.extname(target).toLowerCase();
         res.setHeader('Content-Type', MIME_TYPES[ext] || 'application/octet-stream');
-        res.setHeader('Cache-Control', 'public, max-age=3600');
+        res.setHeader('Cache-Control', 'no-store');
         fs.createReadStream(target).pipe(res);
       });
     },
@@ -84,5 +84,8 @@ function theArchiveAssetsPlugin(): Plugin {
 
 export default defineConfig({
   base: './',
+  define: {
+    __BUILD_ID__: JSON.stringify(Date.now().toString(36)),
+  },
   plugins: [react(), tailwindcss(), theArchiveAssetsPlugin()],
 });

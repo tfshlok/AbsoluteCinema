@@ -73,7 +73,7 @@ export function Header({
 
   return (
     <header className="sticky top-0 z-40 bg-gradient-to-b from-[#050505]/95 via-[#050505]/88 to-[#050505]/70 backdrop-blur-md">
-      <div className="mx-auto flex w-[min(94%,1600px)] flex-col gap-4 py-5 xl:flex-row xl:items-center xl:justify-between xl:gap-8">
+      <div className="mx-auto flex w-[min(94%,1600px)] flex-col gap-4 py-5 xl:flex-row xl:items-center xl:justify-between xl:gap-5">
         {/* Brand (larger crisp Mahoraga wheel with zero blur, Outfit title) */}
         <div className="flex items-center justify-between gap-4">
           <button
@@ -118,10 +118,10 @@ export function Header({
           </div>
         </div>
 
-        {/* Category Navigation (larger tabs with animated underline) */}
+        {/* Category Navigation (generous tabs with animated underline, zero clipping) */}
         <nav
           aria-label="Categories"
-          className="flex items-center gap-3 overflow-x-auto pb-1 sm:gap-5 xl:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex items-center gap-2.5 overflow-x-auto pb-1 sm:gap-3.5 2xl:gap-5 xl:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {CATEGORIES.map((category) => {
             const isActive = currentCategory === category.id;
@@ -130,7 +130,7 @@ export function Header({
                 key={category.id}
                 type="button"
                 onClick={() => handleCategoryClick(category.id)}
-                className={`font-heading relative shrink-0 px-2 py-2 text-[15px] font-semibold tracking-wide transition-colors duration-200 sm:text-base cursor-pointer ${
+                className={`font-heading relative shrink-0 px-1.5 py-2 text-[15px] font-semibold tracking-wide transition-colors duration-200 sm:text-base cursor-pointer ${
                   isActive ? 'text-white' : 'text-zinc-500 hover:text-zinc-200'
                 }`}
               >
@@ -139,7 +139,7 @@ export function Header({
                   <motion.span
                     layoutId="activeNavUnderline"
                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    className="absolute inset-x-2 bottom-0 h-[2px] rounded-full"
+                    className="absolute inset-x-1.5 bottom-0 h-[2px] rounded-full"
                     style={{ backgroundColor: 'var(--accent)' }}
                   />
                 )}
@@ -149,8 +149,8 @@ export function Header({
         </nav>
 
         {/* Right Controls: Search + Backup + Selectable Accent Dots */}
-        <div className="flex items-center gap-3.5">
-          <div className="relative flex-1 sm:w-52 sm:flex-initial">
+        <div className="flex items-center gap-3">
+          <div className="relative flex-1 sm:w-48 xl:w-40 2xl:w-52 sm:flex-initial">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500" />
             <input
               ref={searchInputRef}
