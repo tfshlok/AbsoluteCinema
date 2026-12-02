@@ -53,8 +53,8 @@ export function WatchlistSection({
     >
       <div className="watchlist-inner">
         <div
-          className={`border-b border-white/[0.06] pb-10 transition-colors duration-200 ${
-            isDragOver ? 'rounded-xl bg-white/[0.03] p-4 ring-1 ring-white/30' : ''
+          className={`border-b border-white/[0.06] pb-10 pt-2 transition-colors duration-200 ${
+            isDragOver ? 'rounded-2xl bg-white/[0.03] p-4 ring-1 ring-white/30' : ''
           }`}
         >
           {files.length > 0 ? (
@@ -72,9 +72,9 @@ export function WatchlistSection({
               ))}
             </div>
           ) : totalFolderFiles === 0 ? (
-            <p className="py-6 text-xs text-zinc-500">Nothing in this watchlist yet.</p>
+            <p className="py-5 text-xs text-zinc-500">Nothing in this watchlist yet.</p>
           ) : (
-            <p className="py-6 text-xs text-zinc-500">
+            <p className="py-5 text-xs text-zinc-500">
               {searchQuery
                 ? `No matching posters for "${searchQuery}".`
                 : isDraggingAny

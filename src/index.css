@@ -68,6 +68,8 @@ html[data-tone="violet"] {
     scroll-behavior: smooth;
     color-scheme: dark;
     background-color: var(--bg-void);
+    scrollbar-gutter: stable;
+    overflow-y: scroll;
   }
 
   body {
@@ -121,12 +123,37 @@ html[data-tone="violet"] {
   animation: posterShimmer 1.5s ease-in-out infinite;
 }
 
-/* Crisp accent hover aura for Watchlist cards (no parent scale / no blur) */
+/* Smooth GPU poster card hover (always composited, zero snap/blur) */
+.poster-card-surface {
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  transition:
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms ease,
+    box-shadow 300ms ease;
+}
+
+.poster-card-surface:hover {
+  transform: translate3d(0, -6px, 0);
+}
+
+.poster-card-img {
+  transform: translate3d(0, 0, 0) scale(1);
+  backface-visibility: hidden;
+  transition:
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 260ms ease;
+}
+
+.group:hover .poster-card-img {
+  transform: translate3d(0, 0, 0) scale(1.045);
+}
+
 .card-accent-hover:hover {
   border-color: var(--accent-ring);
   box-shadow:
-    0 14px 28px -10px rgba(0, 0, 0, 0.9),
-    0 0 20px -6px var(--accent-soft);
+    0 16px 32px -12px rgba(0, 0, 0, 0.9),
+    0 0 22px -6px var(--accent-soft);
 }
 
 /* Zero-stutter CSS grid collapse/expand for Watchlist */
@@ -136,18 +163,19 @@ html[data-tone="violet"] {
   opacity: 0;
   margin-bottom: 0;
   transition:
-    grid-template-rows 340ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 240ms ease,
-    margin-bottom 340ms cubic-bezier(0.22, 1, 0.36, 1);
+    grid-template-rows 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease,
+    margin-bottom 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .watchlist-collapse.is-open {
   grid-template-rows: 1fr;
   opacity: 1;
-  margin-bottom: 48px;
+  margin-bottom: 44px;
 }
 
 .watchlist-collapse > .watchlist-inner {
+  min-height: 0;
   overflow: hidden;
 }
 

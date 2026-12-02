@@ -49,27 +49,27 @@ export function TierSection({
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
-      className={`grid grid-cols-1 gap-6 py-4 transition-all duration-200 lg:grid-cols-[240px_1fr] lg:gap-12 ${
-        isDragOver ? `rounded-xl px-4 ${tier.dropHighlight}` : ''
+      className={`grid grid-cols-1 gap-6 border-t border-white/[0.05] pt-10 transition-all duration-200 first:border-t-0 first:pt-2 lg:grid-cols-[240px_1fr] lg:gap-12 ${
+        isDragOver ? `rounded-2xl border-t-transparent px-5 py-6 ${tier.dropHighlight}` : ''
       }`}
     >
-      {/* Left Sticky Tier Heading (open minimal editorial style, zero counts) */}
+      {/* Left Sticky Tier Heading */}
       <div className="lg:sticky lg:top-28 lg:self-start">
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2.5">
           <span className={`h-2 w-2 rounded-full ${tier.dotColor}`} />
           <span className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-zinc-500">
             {tier.subtitle}
           </span>
         </div>
 
-        <h2 className="font-display mt-2 text-3xl font-semibold leading-[0.94] tracking-tight text-white sm:text-4xl">
+        <h2 className="font-display mt-2.5 text-3xl font-semibold leading-[0.94] tracking-tight text-white sm:text-4xl">
           {tier.title}
         </h2>
 
-        <div className={`mt-3.5 h-px w-full bg-gradient-to-r ${tier.accentLine}`} />
+        <div className={`mt-4 h-px w-full bg-gradient-to-r ${tier.accentLine}`} />
       </div>
 
-      {/* Right Poster Grid (full showcase size, no container box) */}
+      {/* Right Poster Grid */}
       <div>
         {files.length > 0 ? (
           <div className="grid grid-cols-[repeat(auto-fill,minmax(124px,1fr))] gap-4 sm:grid-cols-[repeat(auto-fill,minmax(140px,1fr))]">
@@ -87,20 +87,16 @@ export function TierSection({
             ))}
           </div>
         ) : (
-          <div
-            className={`flex min-h-[88px] items-center text-xs transition-colors ${
-              isDragOver
-                ? 'text-zinc-200'
-                : isDraggingAny
-                  ? 'text-zinc-500'
-                  : 'text-zinc-700'
-            }`}
-          >
-            {isDragOver
-              ? `Drop to move into ${tier.title}`
-              : isDraggingAny
-                ? `Drag here for ${tier.title}`
-                : '—'}
+          <div className="flex min-h-[84px] items-center">
+            {isDragOver ? (
+              <span className="text-xs font-medium text-zinc-200">
+                Drop to place in {tier.title}
+              </span>
+            ) : isDraggingAny ? (
+              <span className="text-xs text-zinc-500">Drag here for {tier.title}</span>
+            ) : (
+              <span className="h-px w-10 bg-white/[0.08]" />
+            )}
           </div>
         )}
       </div>

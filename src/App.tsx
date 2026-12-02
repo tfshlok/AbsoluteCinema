@@ -123,7 +123,7 @@ export function App() {
                 onDropPoster={handleDropOnTarget}
               />
 
-              <div className="flex flex-col gap-12">
+              <div className="flex flex-col gap-10">
                 {tiers.map((tier) => (
                   <TierSection
                     key={tier.id}

@@ -49,9 +49,7 @@ export function PosterCard({
         e.preventDefault();
         onContextMenu(e, folderKey, file);
       }}
-      className={`group relative aspect-[2/3] w-full cursor-grab active:cursor-grabbing overflow-hidden border border-white/[0.07] bg-[#0a0a0c] transition-[transform,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 ${
-        compact ? 'rounded-xl' : 'rounded-xl'
-      } ${tierHoverClasses}`}
+      className={`poster-card-surface group relative aspect-[2/3] w-full cursor-grab overflow-hidden rounded-xl border border-white/[0.07] bg-[#0a0a0c] active:cursor-grabbing ${tierHoverClasses}`}
     >
       {/* Shimmer skeleton while image decodes */}
       {!loaded && !errored && (
@@ -60,7 +58,7 @@ export function PosterCard({
         </div>
       )}
 
-      {/* Poster artwork (single gentle zoom on img only — stays pixel sharp, zero blur) */}
+      {/* Poster artwork (always GPU-composited for silky smooth hover zoom) */}
       {!errored ? (
         <img
           src={src}
@@ -70,7 +68,7 @@ export function PosterCard({
           draggable={false}
           onLoad={() => setLoaded(true)}
           onError={() => setErrored(true)}
-          className={`h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.035] ${
+          className={`poster-card-img h-full w-full object-cover ${
             loaded ? 'opacity-100' : 'opacity-0'
           }`}
         />
@@ -98,7 +96,7 @@ export function PosterCard({
         }}
         aria-label={`Rank ${title}`}
         title="Move to tier (or right-click)"
-        className={`absolute right-1.5 top-1.5 z-10 flex items-center justify-center rounded-full border border-white/20 bg-black/80 text-zinc-200 opacity-0 transition duration-200 hover:border-white/50 hover:text-white group-hover:opacity-100 focus:opacity-100 cursor-pointer ${
+        className={`absolute right-1.5 top-1.5 z-10 flex items-center justify-center rounded-full border border-white/20 bg-black/80 text-zinc-200 opacity-0 transition duration-200 hover:border-white/55 hover:text-white group-hover:opacity-100 focus:opacity-100 cursor-pointer ${
           compact ? 'h-6 w-6' : 'h-7 w-7'
         }`}
       >
