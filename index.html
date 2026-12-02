@@ -1,134 +1,19 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>The Archive</title>
-
-    <link rel="icon" href="assets/mahoraga.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Bebas+Neue&display=swap"
-        rel="stylesheet">
-
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-
-    <header class="topbar">
-        <header class="topbar">
-            <div class="brand">
-                <img src="assets/mahoraga.png" class="nav-wheel" alt="Mahoraga">
-
-                <span class="brand-title">
-                    The Archive
-                </span>
-            </div>
-
-            <nav class="nav">
-                <button class="nav-btn active" data-category="movies">
-                    Movies
-                </button>
-
-                <button class="nav-btn" data-category="animated">
-                    Animated
-                </button>
-
-                <button class="nav-btn" data-category="shows">
-                    Shows
-                </button>
-
-                <button class="nav-btn" data-category="anime">
-                    Anime
-                </button>
-
-                <button class="nav-btn" data-category="animemovies">
-                    Anime Movies
-                </button>
-
-                <button class="nav-btn" data-category="manhwa">
-                    Manhwa
-                </button>
-            </nav>
-        </header>
-    </header>
-
-    <main class="content">
-        <section class="watchlist">
-            <div class="watchlist-head">
-
-            <div id="region-filter" class="region-filter">
-
-                <button
-                    class="region-btn active"
-                    data-region="global">
-                    Global
-                </button>
-
-                <button
-                    class="region-btn"
-                    data-region="indian">
-                    Indian
-                </button>
-
-            </div>
-
-            <button
-                id="toggle-unwatched"
-                class="expand-btn">
-                Show Watchlist
-            </button>
-
-            </div>
-
-            <div id="unwatched-grid" class="poster-grid hidden">
-            </div>
-        </section>
-
-        <section id="absolute-cinema-section" class="tier-section">
-        </section>
-
-        <section id="peak-fiction-section" class="tier-section">
-        </section>
-
-        <section id="watchable-section" class="tier-section">
-        </section>
-
-        <section id="waste-of-time-section" class="tier-section">
-        </section>
-
-    </main>
-
-    <div id="context-menu" class="context-menu">
-
-        <button data-action="unwatched">
-            Watchlist
-        </button>
-
-        <button data-action="absolute-cinema">
-            Absolute Cinema
-        </button>
-
-        <button data-action="peak-fiction">
-            Peak Fiction
-        </button>
-
-        <button data-action="watchable">
-            Watchable
-        </button>
-
-        <button data-action="waste-of-time">
-            Waste Of Time
-        </button>
-
-    </div>
-
-    <script src="data.js"></script>
-    <script src="main.js"></script>
-
-</body>
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Archive — Personal Cinema Tier List</title>
+    <link rel="icon" type="image/png" href="./assets/mahoraga.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#050507] text-[#f5f5f7] antialiased selection:bg-violet-500/30 selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

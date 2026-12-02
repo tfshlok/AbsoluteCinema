@@ -1,0 +1,76 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { defineConfig, type Plugin } from 'vite';
+import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
+import { writeManifest } from './scripts/sync-posters.mjs';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ASSETS_DIR = path.resolve(__dirname, 'assets');
+const POSTERS_DIR = path.join(ASSETS_DIR, 'posters');
+const DIST_ASSETS_DIR = path.resolve(__dirname, 'dist', 'assets');
+
+const MIME_TYPES: Record<string, string> = {
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.avif': 'image/avif',
+  '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon',
+};
+
+function theArchiveAssetsPlugin(): Plugin {
+  return {
+    name: 'the-archive-assets',
+    buildStart() {
+      writeManifest();
+    },
+    configureServer(server) {
+      writeManifest();
+
+      // Watch assets/posters so dropping a new poster auto-syncs & triggers HMR
+      server.watcher.add(POSTERS_DIR);
+      const handlePosterFsEvent = (filePath: string) => {
+        if (!filePath.startsWith(POSTERS_DIR)) return;
+        const { changed } = writeManifest();
+        if (changed) {
+          server.config.logger.info('[the-archive] Poster added/removed — manifest synced');
+        }
+      };
+
+      server.watcher.on('add', handlePosterFsEvent);
+      server.watcher.on('unlink', handlePosterFsEvent);
+
+      // Serve /assets/* directly from project root assets/ in dev mode
+      server.middlewares.use('/assets', (req, res, next) => {
+        const cleanUrl = (req.url || '/').split('?')[0];
+        const decoded = decodeURIComponent(cleanUrl);
+        const safeRel = path.normalize(decoded).replace(/^([/\\])+/, '');
+        const target = path.resolve(ASSETS_DIR, safeRel);
+
+        if (!target.startsWith(ASSETS_DIR) || !fs.existsSync(target) || fs.statSync(target).isDirectory()) {
+          return next();
+        }
+
+        const ext = path.extname(target).toLowerCase();
+        res.setHeader('Content-Type', MIME_TYPES[ext] || 'application/octet-stream');
+        res.setHeader('Cache-Control', 'public, max-age=3600');
+        fs.createReadStream(target).pipe(res);
+      });
+    },
+    closeBundle() {
+      // Copy root assets/ into dist/assets/ for production builds without duplicating in public/
+      if (fs.existsSync(ASSETS_DIR)) {
+        fs.mkdirSync(DIST_ASSETS_DIR, { recursive: true });
+        fs.cpSync(ASSETS_DIR, DIST_ASSETS_DIR, { recursive: true });
+      }
+    },
+  };
+}
+
+export default defineConfig({
+  base: './',
+  plugins: [react(), tailwindcss(), theArchiveAssetsPlugin()],
+});

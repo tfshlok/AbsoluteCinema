@@ -1,18 +1,8 @@
-const MEDIA = {
-  
-  movies: [
-
-  ],
-
-  indianmovies: [
-
-  ],
-
-  animated: [
-
-  ],
-  
-  shows: [
+{
+  "movies": [],
+  "indianmovies": [],
+  "animated": [],
+  "shows": [
     "a-knight-of-the-seven-kingdoms.png",
     "band-of-brothers.jpeg",
     "better-call-saul.jpeg",
@@ -59,7 +49,6 @@ const MEDIA = {
     "succession.png",
     "suits.jpeg",
     "supernatural.jpg",
-    "the-punisher.png",
     "the-big-bang-theory.jpg",
     "the-blacklist.jpeg",
     "the-boys.png",
@@ -67,6 +56,8 @@ const MEDIA = {
     "the-defenders.jpeg",
     "the-flash.png",
     "the-good-doctor.png",
+    "the-mentalist.png",
+    "the-punisher.png",
     "the-recruit.png",
     "the-rookie.png",
     "the-sopranos.jpeg",
@@ -78,101 +69,89 @@ const MEDIA = {
     "vikings.png",
     "wednesday.png",
     "you.png",
-    "young-sheldon.png",
-    "the-mentalist.png",
-    ],
-
-  indianshows: [
-      
+    "young-sheldon.png"
   ],
-
-  anime: [
+  "indianshows": [],
+  "anime": [
     "akame-ga-kill.png",
+    "another.png",
     "assassination-classroom.png",
     "attack-on-titan.png",
     "baki.png",
+    "berserk.png",
     "black-clover.png",
     "bleach.jpeg",
+    "blue-exorcist.png",
     "blue-lock.jpg",
     "bungo-stray-dogs.png",
+    "chained-soldier.png",
     "chainsaw-man.png",
     "classroom-of-the-elite.jpg",
     "code-geass.jpeg",
     "death-note.jpg",
     "demon-slayer.png",
+    "dr-stone.png",
     "dragon-ball.png",
+    "failure-frame.jpg",
     "fairy-tail.png",
     "fate.png",
     "fire-force.png",
+    "frieren.jpg",
     "fullmetal-alchemist.png",
     "gintama.png",
     "haikyu.png",
     "hajime-no-ippo.png",
     "hells-paradise.png",
+    "hellsing.png",
     "high-school-dxd.jpg",
     "hunter-x-hunter.png",
     "hyouka.jpg",
     "jojos-bizarre-adventure.png",
     "jujutsu-kaisen.png",
+    "k-on.jpeg",
+    "kaguya-sama-love-is-war.png",
+    "kaiju-no-8.png",
+    "lord-of-mysteries.jpg",
     "mashle.png",
     "mob-psycho-100.jpg",
+    "monster.png",
+    "mushoku-tensei.png",
     "my-hero-academia.png",
     "naruto.png",
+    "no-longer-allowed-in-another-world.jpg",
     "noblesse.png",
+    "noragami.png",
+    "one-piece.jpg",
     "one-punch-man.jpeg",
     "overlord.png",
+    "plunderer.png",
+    "psycho-pass.jpeg",
     "ragna-crimson.png",
     "re-zero.jpg",
+    "record-of-ragnarok.png",
+    "reign-of-the-seven-spellblades.png",
     "rent-a-girlfriend.jpg",
     "sakamoto-days.png",
     "solo-leveling.png",
     "spy-x-family.png",
+    "steins-gate.jpg",
+    "sword-art-online.jpeg",
     "the-daily-life-of-the-immortal-king.png",
     "the-eminence-in-shadow.png",
+    "the-irregular-at-magic-high-school.jpg",
     "the-misfit-of-demon-king-academy.jpg",
     "the-quintessential-quintuplets.png",
+    "the-rising-of-the-shield-hero.jpg",
     "the-seven-deadly-sins.png",
     "tokyo-revengers.png",
+    "tomodachi-game.png",
     "trapped-in-a-dating-sim.png",
     "vinland-saga.png",
     "wind-breaker.jpg",
-    "dr-stone.png",
-    "mushoku-tensei.png",
-    "one-piece.jpg",
-    "plunderer.png",
-    "no-longer-allowed-in-another-world.jpg",
-    "failure-frame.jpg",
-    "blue-exorcist.png",
-    "chained-soldier.png",
-    "another.png",
-    "berserk.png",
-    "frieren.jpg",
-    "hellsing.png",
-    "k-on.jpeg",
-    "kaguya-sama-love-is-war.png",
-    "monster.png",
-    "noragami.png",
-    "psycho-pass.jpeg",
-    "record-of-ragnarok.png",
-    "steins-gate.jpg",
-    "sword-art-online.jpeg",
-    "the-rising-of-the-shield-hero.jpg",
-    "tomodachi-game.png",
-    "zom-100.png",
-    "kaiju-no-8.png",
-    "lord-of-mysteries.jpg",
-    "reign-of-the-seven-spellblades.png",
-    "the-irregular-at-magic-high-school.jpg",
     "wistoria-wand-and-sword.png",
     "witch-hat-atelier.png",
-
+    "zom-100.png"
   ],
-
-  animemovies: [
-
-  ],
-
-  manhwa: [
-
-  ],
-};
+  "animemovies": [],
+  "manhwa": []
+}
