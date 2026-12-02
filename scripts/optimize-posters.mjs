@@ -9,12 +9,49 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 const POSTERS_DIR = path.join(ROOT_DIR, 'assets', 'posters');
 
 const IMAGE_EXTENSIONS = new Set(['.png', '.jpg', '.jpeg', '.webp', '.avif']);
-const MAX_WIDTH = 460;
+const TARGET_WIDTH = 460;
+const TARGET_HEIGHT = 690;
 const WEBP_QUALITY = 84;
+
+/**
+ * Normalizes messy downloaded filenames into clean kebab-case slugs:
+ * - Strips Reddit hash suffixes (-v0-56w5a0qraboc1)
+ * - Strips bracketed/parenthetical tags like (2024), [1080p]
+ * - Strips non-ASCII characters & punctuation
+ * - Converts spaces/underscores to single hyphens
+ */
+export function normalizePosterSlug(stem) {
+  let cleaned = stem
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/-v0-[a-z0-9]{5,}$/i, '')
+    .replace(/\([^)]*\)|\[[^\]]*\]/g, ' ')
+    .replace(/[^\x20-\x7E]/g, ' ')
+    .toLowerCase()
+    .replace(/['’`]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+
+  return cleaned || 'untitled-poster';
+}
+
+function resolveUniqueDestPath(dirPath, slug, currentSrcPath) {
+  let candidate = path.join(dirPath, `${slug}.webp`);
+  if (candidate === currentSrcPath || !fs.existsSync(candidate)) {
+    return candidate;
+  }
+  let counter = 2;
+  while (fs.existsSync(path.join(dirPath, `${slug}-${counter}.webp`))) {
+    const alt = path.join(dirPath, `${slug}-${counter}.webp`);
+    if (alt === currentSrcPath) return alt;
+    counter += 1;
+  }
+  return path.join(dirPath, `${slug}-${counter}.webp`);
+}
 
 export async function optimizePosters() {
   let converted = 0;
-  let resized = 0;
+  let renamed = 0;
   let skipped = 0;
   let bytesBefore = 0;
   let bytesAfter = 0;
@@ -30,30 +67,45 @@ export async function optimizePosters() {
       if (!IMAGE_EXTENSIONS.has(ext)) continue;
 
       const srcPath = path.join(dirPath, entry.name);
-      const stem = entry.name.slice(0, -ext.length);
-      const destName = `${stem}.webp`;
-      const destPath = path.join(dirPath, destName);
+      const rawStem = entry.name.slice(0, -ext.length);
+      const cleanSlug = normalizePosterSlug(rawStem);
+      const destPath = resolveUniqueDestPath(dirPath, cleanSlug, srcPath);
+
       const origSize = fs.statSync(srcPath).size;
       bytesBefore += origSize;
 
-      // Fast-path skip if already an appropriately sized WebP
-      if (ext === '.webp') {
+      const srcBuffer = fs.readFileSync(srcPath);
+      let needsProcess = ext !== '.webp' || srcPath !== destPath;
+      if (!needsProcess) {
         try {
-          const meta = await sharp(srcPath).metadata();
-          if (meta.width && meta.width <= MAX_WIDTH && origSize <= 180 * 1024) {
-            bytesAfter += origSize;
-            skipped += 1;
-            continue;
+          const meta = await sharp(srcBuffer).metadata();
+          const w = meta.width || 0;
+          const h = meta.height || 0;
+          const ratio = h > 0 ? w / h : 0;
+          const ratioMismatch = Math.abs(ratio - TARGET_WIDTH / TARGET_HEIGHT) > 0.03;
+          if (w > TARGET_WIDTH || h > TARGET_HEIGHT + 10 || ratioMismatch || origSize > 180 * 1024) {
+            needsProcess = true;
           }
         } catch {
-          // Re-encode if metadata check fails
+          needsProcess = true;
         }
       }
 
+      if (!needsProcess) {
+        bytesAfter += origSize;
+        skipped += 1;
+        continue;
+      }
+
       const tempPath = `${destPath}.tmp`;
-      await sharp(srcPath)
+      await sharp(srcBuffer)
         .rotate()
-        .resize({ width: MAX_WIDTH, withoutEnlargement: true })
+        .resize({
+          width: TARGET_WIDTH,
+          height: TARGET_HEIGHT,
+          fit: 'cover',
+          position: 'attention',
+        })
         .webp({ quality: WEBP_QUALITY, effort: 5 })
         .toFile(tempPath);
 
@@ -63,14 +115,15 @@ export async function optimizePosters() {
       fs.renameSync(tempPath, destPath);
       if (srcPath !== destPath && fs.existsSync(srcPath)) {
         fs.unlinkSync(srcPath);
+        if (rawStem !== cleanSlug) renamed += 1;
         converted += 1;
       } else {
-        resized += 1;
+        converted += 1;
       }
     }
   }
 
-  return { converted, resized, skipped, bytesBefore, bytesAfter };
+  return { converted, renamed, skipped, bytesBefore, bytesAfter };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -78,6 +131,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const mbBefore = (stats.bytesBefore / (1024 * 1024)).toFixed(2);
   const mbAfter = (stats.bytesAfter / (1024 * 1024)).toFixed(2);
   console.log(
-    `[optimize-posters] converted:${stats.converted} resized:${stats.resized} skipped:${stats.skipped} (${mbBefore} MB -> ${mbAfter} MB)`,
+    `[optimize-posters] processed:${stats.converted} renamed:${stats.renamed} skipped:${stats.skipped} (${mbBefore} MB -> ${mbAfter} MB)`,
   );
 }

@@ -76,31 +76,37 @@ export function Header({
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 bg-gradient-to-b from-[#050505]/95 via-[#050505]/82 to-[#050505]/60 backdrop-blur-md">
-      <div className="mx-auto flex w-[min(94%,1600px)] flex-col gap-3 py-3.5 xl:flex-row xl:items-center xl:justify-between xl:gap-6">
+    <header className="sticky top-0 z-40 bg-gradient-to-b from-[#050505]/95 via-[#050505]/85 to-[#050505]/65 backdrop-blur-md">
+      <div className="mx-auto flex w-[min(94%,1600px)] flex-col gap-3.5 py-4 sm:py-5 xl:flex-row xl:items-center xl:justify-between xl:gap-6">
         {/* Brand */}
         <div className="flex items-center justify-between gap-4">
           <button
             type="button"
             onClick={() => setWheelSpins((s) => s + 1)}
-            className="group flex shrink-0 items-center gap-3 text-left focus:outline-none cursor-pointer"
+            className="group flex shrink-0 items-center gap-3.5 text-left focus:outline-none cursor-pointer"
             title="The Archive"
           >
-            <motion.img
-              src="./assets/mahoraga.png"
-              alt="Mahoraga Wheel"
-              animate={{ rotate: wheelSpins * 180 }}
-              whileHover={{ rotate: wheelSpins * 180 + 360 }}
-              transition={{ type: 'spring', stiffness: 90, damping: 14 }}
-              className="h-10 w-10 shrink-0 object-contain opacity-95 transition-opacity group-hover:opacity-100"
-            />
-            <span className="font-display whitespace-nowrap text-2xl font-bold tracking-tight text-white">
+            <div className="relative flex h-11 w-11 shrink-0 items-center justify-center">
+              <div
+                className="absolute inset-0 rounded-full opacity-20 blur-md transition-opacity duration-300 group-hover:opacity-45"
+                style={{ backgroundColor: 'var(--accent)' }}
+              />
+              <motion.img
+                src="./assets/mahoraga.png"
+                alt="Mahoraga Wheel"
+                animate={{ rotate: wheelSpins * 180 }}
+                whileHover={{ rotate: wheelSpins * 180 + 360 }}
+                transition={{ type: 'spring', stiffness: 90, damping: 14 }}
+                className="relative h-11 w-11 object-contain opacity-95 transition-opacity group-hover:opacity-100"
+              />
+            </div>
+            <span className="font-brand whitespace-nowrap text-[1.65rem] font-extrabold tracking-[-0.04em] text-white sm:text-[1.85rem]">
               The Archive
             </span>
           </button>
 
           {/* Mobile Tone Selector */}
-          <div className="flex items-center gap-2 xl:hidden">
+          <div className="flex items-center gap-2.5 xl:hidden">
             {TONE_OPTIONS.map((item) => {
               const active = tone === item.id;
               return (
@@ -110,8 +116,10 @@ export function Header({
                   title={item.label}
                   aria-label={`Switch theme color to ${item.label}`}
                   onClick={() => onChangeTone(item.id)}
-                  className={`h-3 w-3 cursor-pointer rounded-full transition-transform duration-150 ${
-                    active ? 'scale-125 ring-2 ring-white/50 ring-offset-2 ring-offset-[#050505]' : 'opacity-45 hover:opacity-90'
+                  className={`h-3.5 w-3.5 cursor-pointer rounded-full transition-transform duration-150 ${
+                    active
+                      ? 'scale-125 ring-2 ring-white/55 ring-offset-2 ring-offset-[#050505]'
+                      : 'opacity-45 hover:opacity-90'
                   }`}
                   style={{ backgroundColor: item.hex }}
                 />
@@ -120,10 +128,10 @@ export function Header({
           </div>
         </div>
 
-        {/* Category Navigation (no counts, open minimal style) */}
+        {/* Category Navigation (generous spacing, sleek pill indicator, zero counts) */}
         <nav
           aria-label="Categories"
-          className="flex items-center gap-1 overflow-x-auto pb-1 xl:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex items-center gap-1.5 overflow-x-auto pb-1 xl:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {CATEGORIES.map((category) => {
             const isActive = currentCategory === category.id;
@@ -132,19 +140,22 @@ export function Header({
                 key={category.id}
                 type="button"
                 onClick={() => handleCategoryClick(category.id)}
-                className={`font-heading relative shrink-0 px-3.5 py-2 text-sm font-medium tracking-wide transition-colors duration-200 cursor-pointer ${
-                  isActive ? 'text-white' : 'text-zinc-500 hover:text-zinc-200'
+                className={`font-heading relative shrink-0 rounded-full px-4 py-2 text-[15px] font-medium tracking-wide transition-colors duration-200 cursor-pointer ${
+                  isActive ? 'text-white' : 'text-zinc-400 hover:text-zinc-100'
                 }`}
               >
-                <span className="relative z-10 whitespace-nowrap">{category.label}</span>
                 {isActive && (
                   <motion.span
-                    layoutId="activeNavUnderline"
-                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    className="absolute inset-x-3.5 bottom-0.5 h-[2px] rounded-full"
-                    style={{ backgroundColor: 'var(--accent)' }}
+                    layoutId="activeNavPill"
+                    transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                    className="absolute inset-0 rounded-full border"
+                    style={{
+                      backgroundColor: 'var(--accent-soft)',
+                      borderColor: 'var(--accent-ring)',
+                    }}
                   />
                 )}
+                <span className="relative z-10 whitespace-nowrap">{category.label}</span>
               </button>
             );
           })}
@@ -152,38 +163,40 @@ export function Header({
 
         {/* Right Controls: Search + Random + Backup + Selectable Accent Dots */}
         <div className="flex items-center gap-3">
-          <div className="relative flex-1 sm:w-48 sm:flex-initial">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500" />
+          <div className="relative flex-1 sm:w-52 sm:flex-initial">
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500" />
             <input
               ref={searchInputRef}
               type="text"
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder="Search... (/)"
-              className="w-full rounded-full border border-white/10 bg-transparent py-1.5 pl-8 pr-7 text-xs text-zinc-100 placeholder:text-zinc-600 transition focus:border-white/30 focus:outline-none"
+              className="w-full rounded-full border border-white/12 bg-white/[0.03] py-2 pl-9 pr-8 text-xs text-zinc-100 placeholder:text-zinc-500 transition focus:border-white/35 focus:bg-white/[0.06] focus:outline-none"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => onSearchChange('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-white cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-white cursor-pointer"
                 aria-label="Clear search"
               >
-                <X className="h-3 w-3" />
+                <X className="h-3.5 w-3.5" />
               </button>
             )}
           </div>
 
-          <button
+          <motion.button
             type="button"
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.96 }}
             onClick={onRandomPick}
             disabled={!canRandomPick}
-            className="flex h-8 items-center gap-1.5 rounded-full border border-white/10 px-3 text-xs font-medium text-zinc-300 transition hover:border-white/30 hover:text-white disabled:cursor-not-allowed disabled:opacity-35 cursor-pointer"
+            className="flex h-9 items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.03] px-3.5 text-xs font-medium text-zinc-200 transition hover:border-white/35 hover:bg-white/[0.07] hover:text-white disabled:cursor-not-allowed disabled:opacity-35 cursor-pointer"
             title="Pick a random unwatched title"
           >
             <Shuffle className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} />
             <span className="hidden sm:inline">Random</span>
-          </button>
+          </motion.button>
 
           {/* Backup dropdown */}
           <div ref={dataMenuRef} className="relative">
@@ -193,7 +206,7 @@ export function Header({
                 setDataMenuOpen((v) => !v);
                 setConfirmReset(false);
               }}
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 text-zinc-400 transition hover:border-white/30 hover:text-white cursor-pointer"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/12 bg-white/[0.03] text-zinc-300 transition hover:border-white/35 hover:bg-white/[0.07] hover:text-white cursor-pointer"
               title="Backup & Restore Rankings"
               aria-label="Backup & Restore Rankings"
             >
@@ -207,7 +220,7 @@ export function Header({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 4, scale: 0.96 }}
                   transition={{ duration: 0.14 }}
-                  className="absolute right-0 mt-2 w-52 overflow-hidden rounded-xl border border-white/10 bg-[#0b0b0d] p-1.5 shadow-2xl"
+                  className="absolute right-0 mt-2 w-52 overflow-hidden rounded-xl border border-white/12 bg-[#0b0b0d] p-1.5 shadow-2xl"
                 >
                   <button
                     type="button"
@@ -272,8 +285,8 @@ export function Header({
             />
           </div>
 
-          {/* Desktop 6-Color Selectable Accent Selector (like Portfolio) */}
-          <div className="hidden items-center gap-2 pl-1 xl:flex">
+          {/* Desktop 6-Color Selectable Accent Selector */}
+          <div className="hidden items-center gap-2.5 pl-1 xl:flex">
             {TONE_OPTIONS.map((item) => {
               const active = tone === item.id;
               return (
@@ -283,7 +296,7 @@ export function Header({
                   title={item.label}
                   aria-label={`Switch theme color to ${item.label}`}
                   onClick={() => onChangeTone(item.id)}
-                  className={`h-3 w-3 cursor-pointer rounded-full transition-all duration-150 ${
+                  className={`h-3.5 w-3.5 cursor-pointer rounded-full transition-all duration-150 ${
                     active
                       ? 'scale-125 ring-2 ring-white/55 ring-offset-2 ring-offset-[#050505]'
                       : 'opacity-45 hover:scale-110 hover:opacity-90'

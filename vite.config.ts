@@ -5,6 +5,7 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { writeManifest } from './scripts/sync-posters.mjs';
+import { optimizePosters } from './scripts/optimize-posters.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ASSETS_DIR = path.resolve(__dirname, 'assets');
@@ -30,20 +31,32 @@ function theArchiveAssetsPlugin(): Plugin {
     configureServer(server) {
       writeManifest();
 
-      // Watch assets/posters so dropping a new poster auto-syncs & triggers HMR
+      let timer: NodeJS.Timeout | null = null;
+      let isSyncing = false;
+
+      // Watch assets/posters so dropping any raw poster auto-normalizes, optimizes & triggers HMR
       server.watcher.add(POSTERS_DIR);
       const handlePosterFsEvent = (filePath: string) => {
-        if (!filePath.startsWith(POSTERS_DIR)) return;
-        const { changed } = writeManifest();
-        if (changed) {
-          server.config.logger.info('[the-archive] Poster added/removed — manifest synced');
-        }
+        if (!filePath.startsWith(POSTERS_DIR) || filePath.endsWith('.tmp') || isSyncing) return;
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(async () => {
+          isSyncing = true;
+          try {
+            await optimizePosters();
+            const { changed } = writeManifest();
+            if (changed) {
+              server.config.logger.info('[the-archive] Poster normalized & manifest synced');
+            }
+          } finally {
+            isSyncing = false;
+          }
+        }, 250);
       };
 
       server.watcher.on('add', handlePosterFsEvent);
       server.watcher.on('unlink', handlePosterFsEvent);
 
-      // Serve /assets/* directly from project root assets/ in dev mode
+      // Serve /assets/* directly from root assets/ in dev mode
       server.middlewares.use('/assets', (req, res, next) => {
         const cleanUrl = (req.url || '/').split('?')[0];
         const decoded = decodeURIComponent(cleanUrl);
@@ -61,7 +74,6 @@ function theArchiveAssetsPlugin(): Plugin {
       });
     },
     closeBundle() {
-      // Copy root assets/ into dist/assets/ for production builds without duplicating in public/
       if (fs.existsSync(ASSETS_DIR)) {
         fs.mkdirSync(DIST_ASSETS_DIR, { recursive: true });
         fs.cpSync(ASSETS_DIR, DIST_ASSETS_DIR, { recursive: true });

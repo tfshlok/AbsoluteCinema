@@ -61,17 +61,18 @@ export function WatchlistSection({
           onDragLeave={handleDragLeave}
           onDrop={handleDrop}
           className={`overflow-hidden border-b border-white/[0.06] pb-12 transition-colors duration-200 ${
-            isDragOver ? 'rounded-xl bg-white/[0.03] ring-1 ring-white/30 p-4' : ''
+            isDragOver ? 'rounded-xl bg-white/[0.03] p-4 ring-1 ring-white/30' : ''
           }`}
         >
           {files.length > 0 ? (
-            <div className="grid grid-cols-[repeat(auto-fill,minmax(108px,1fr))] gap-3.5 sm:grid-cols-[repeat(auto-fill,minmax(122px,1fr))]">
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(84px,1fr))] gap-2.5 sm:grid-cols-[repeat(auto-fill,minmax(94px,1fr))]">
               {files.map((file) => (
                 <PosterCard
                   key={`${folderKey}/${file}`}
                   folderKey={folderKey}
                   file={file}
                   record={getRecord(folderKey, file)}
+                  compact
                   onContextMenu={onContextMenu}
                   onOpenSpotlight={onOpenSpotlight}
                   onDragStartItem={onDragStartItem}
@@ -80,16 +81,14 @@ export function WatchlistSection({
               ))}
             </div>
           ) : totalFolderFiles === 0 ? (
-            <p className="py-6 text-xs text-zinc-500">
-              No posters in <code className="text-zinc-300">assets/posters/{folderKey}/</code> yet.
-            </p>
+            <p className="py-6 text-xs text-zinc-500">Nothing in this watchlist yet.</p>
           ) : (
             <p className="py-6 text-xs text-zinc-500">
               {searchQuery
-                ? `No unwatched posters matching "${searchQuery}".`
+                ? `No matching posters for "${searchQuery}".`
                 : isDraggingAny
                   ? 'Drop here to move back to Watchlist.'
-                  : 'All posters in this category are ranked.'}
+                  : 'All posters here are ranked.'}
             </p>
           )}
         </motion.section>

@@ -58,7 +58,7 @@ export function TierSection({
       }`}
     >
       {/* Left Sticky Tier Heading (open minimal editorial style, zero counts) */}
-      <div className="lg:sticky lg:top-24 lg:self-start">
+      <div className="lg:sticky lg:top-28 lg:self-start">
         <div className="flex items-center gap-2">
           <span className={`h-2 w-2 rounded-full ${tier.dotColor}`} />
           <span className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-zinc-500">
@@ -73,10 +73,10 @@ export function TierSection({
         <div className={`mt-3.5 h-px w-full bg-gradient-to-r ${tier.accentLine}`} />
       </div>
 
-      {/* Right Poster Grid (no container box) */}
+      {/* Right Poster Grid (full showcase size, no container box) */}
       <div>
         {files.length > 0 ? (
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(108px,1fr))] gap-3.5 sm:grid-cols-[repeat(auto-fill,minmax(122px,1fr))]">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(120px,1fr))] gap-4 sm:grid-cols-[repeat(auto-fill,minmax(136px,1fr))]">
             {files.map((file) => (
               <PosterCard
                 key={`${folderKey}/${file}`}
