@@ -1,4 +1,12 @@
-import type { CategoryId, FolderKey, PlacementId, RegionId, TierId, ToneId } from '../types/archive';
+import type {
+  AnimatedSubId,
+  CategoryId,
+  FolderKey,
+  PlacementId,
+  RegionId,
+  TierId,
+  ToneId,
+} from '../types/archive';
 
 export interface ToneOption {
   id: ToneId;
@@ -15,10 +23,12 @@ export const TONE_OPTIONS: ToneOption[] = [
   { id: 'violet', label: 'Violet', hex: '#8b5cf6' },
 ];
 
+export type SubFilterKind = 'region' | 'animated' | null;
+
 export interface CategoryConfig {
   id: CategoryId;
   label: string;
-  hasRegion: boolean;
+  subFilter: SubFilterKind;
 }
 
 export interface TierConfig {
@@ -26,6 +36,7 @@ export interface TierConfig {
   title: string;
   subtitle: string;
   dotColor: string;
+  dotGlow: string;
   hoverBorder: string;
   hoverGlow: string;
   accentLine: string;
@@ -33,18 +44,23 @@ export interface TierConfig {
 }
 
 export const CATEGORIES: CategoryConfig[] = [
-  { id: 'movies', label: 'Movies', hasRegion: true },
-  { id: 'animated', label: 'Animated', hasRegion: false },
-  { id: 'shows', label: 'Shows', hasRegion: true },
-  { id: 'anime', label: 'Anime', hasRegion: false },
-  { id: 'animemovies', label: 'Anime Movies', hasRegion: false },
-  { id: 'manhwa', label: 'Manhwa', hasRegion: false },
-  { id: 'games', label: 'Games', hasRegion: false },
+  { id: 'movies', label: 'Movies', subFilter: 'region' },
+  { id: 'animated', label: 'Animated', subFilter: 'animated' },
+  { id: 'shows', label: 'Shows', subFilter: 'region' },
+  { id: 'anime', label: 'Anime', subFilter: null },
+  { id: 'animemovies', label: 'Anime Movies', subFilter: null },
+  { id: 'manhwa', label: 'Manhwa', subFilter: null },
+  { id: 'games', label: 'Games', subFilter: null },
 ];
 
 export const REGIONS: { id: RegionId; label: string }[] = [
   { id: 'global', label: 'Global' },
   { id: 'indian', label: 'Indian' },
+];
+
+export const ANIMATED_SUBS: { id: AnimatedSubId; label: string }[] = [
+  { id: 'movies', label: 'Movies' },
+  { id: 'series', label: 'Series' },
 ];
 
 export const TIERS: TierConfig[] = [
@@ -53,40 +69,44 @@ export const TIERS: TierConfig[] = [
     title: 'Absolute Cinema',
     subtitle: 'S-Tier',
     dotColor: 'bg-amber-400',
+    dotGlow: 'shadow-[0_0_10px_rgba(251,191,36,0.65)]',
     hoverBorder: 'hover:border-amber-400/55',
-    hoverGlow: 'hover:shadow-[0_12px_28px_-8px_rgba(251,191,36,0.28)]',
-    accentLine: 'from-amber-400/70 via-amber-400/20 to-transparent',
-    dropHighlight: 'bg-amber-500/[0.04] ring-1 ring-amber-400/45',
+    hoverGlow: 'hover:shadow-[0_14px_30px_-10px_rgba(251,191,36,0.28)]',
+    accentLine: 'from-amber-400/75 via-amber-400/20 to-transparent',
+    dropHighlight: 'bg-amber-500/[0.045] ring-1 ring-amber-400/45',
   },
   {
     id: 'peak-fiction',
     title: 'Peak Fiction',
     subtitle: 'A-Tier',
     dotColor: 'bg-violet-400',
+    dotGlow: 'shadow-[0_0_10px_rgba(167,139,250,0.65)]',
     hoverBorder: 'hover:border-violet-400/55',
-    hoverGlow: 'hover:shadow-[0_12px_28px_-8px_rgba(139,92,246,0.3)]',
-    accentLine: 'from-violet-400/70 via-violet-400/20 to-transparent',
-    dropHighlight: 'bg-violet-500/[0.04] ring-1 ring-violet-400/45',
+    hoverGlow: 'hover:shadow-[0_14px_30px_-10px_rgba(139,92,246,0.3)]',
+    accentLine: 'from-violet-400/75 via-violet-400/20 to-transparent',
+    dropHighlight: 'bg-violet-500/[0.045] ring-1 ring-violet-400/45',
   },
   {
     id: 'watchable',
     title: 'Watchable',
     subtitle: 'B-Tier',
     dotColor: 'bg-sky-400',
+    dotGlow: 'shadow-[0_0_10px_rgba(56,189,248,0.6)]',
     hoverBorder: 'hover:border-sky-400/55',
-    hoverGlow: 'hover:shadow-[0_12px_28px_-8px_rgba(56,189,248,0.26)]',
-    accentLine: 'from-sky-400/65 via-sky-400/20 to-transparent',
-    dropHighlight: 'bg-sky-500/[0.04] ring-1 ring-sky-400/45',
+    hoverGlow: 'hover:shadow-[0_14px_30px_-10px_rgba(56,189,248,0.26)]',
+    accentLine: 'from-sky-400/70 via-sky-400/20 to-transparent',
+    dropHighlight: 'bg-sky-500/[0.045] ring-1 ring-sky-400/45',
   },
   {
     id: 'waste-of-time',
     title: 'Waste Of Time',
     subtitle: 'D-Tier',
     dotColor: 'bg-rose-400',
+    dotGlow: 'shadow-[0_0_10px_rgba(251,113,133,0.6)]',
     hoverBorder: 'hover:border-rose-400/55',
-    hoverGlow: 'hover:shadow-[0_12px_28px_-8px_rgba(244,63,94,0.26)]',
-    accentLine: 'from-rose-400/65 via-rose-400/20 to-transparent',
-    dropHighlight: 'bg-rose-500/[0.04] ring-1 ring-rose-400/45',
+    hoverGlow: 'hover:shadow-[0_14px_30px_-10px_rgba(244,63,94,0.26)]',
+    accentLine: 'from-rose-400/70 via-rose-400/20 to-transparent',
+    dropHighlight: 'bg-rose-500/[0.045] ring-1 ring-rose-400/45',
   },
 ];
 
@@ -103,12 +123,19 @@ export const PLACEMENT_OPTIONS: {
   })),
 ];
 
-export function resolveFolderKey(category: CategoryId, region: RegionId): FolderKey {
+export function resolveFolderKey(
+  category: CategoryId,
+  region: RegionId,
+  animatedSub: AnimatedSubId,
+): FolderKey {
   if (category === 'movies') {
     return region === 'indian' ? 'indianmovies' : 'movies';
   }
   if (category === 'shows') {
     return region === 'indian' ? 'indianshows' : 'shows';
+  }
+  if (category === 'animated') {
+    return animatedSub === 'series' ? 'animatedseries' : 'animatedmovies';
   }
   return category;
 }
@@ -122,6 +149,9 @@ export function getCategoryTotalCount(
   }
   if (category === 'shows') {
     return (manifest.shows?.length ?? 0) + (manifest.indianshows?.length ?? 0);
+  }
+  if (category === 'animated') {
+    return (manifest.animatedmovies?.length ?? 0) + (manifest.animatedseries?.length ?? 0);
   }
   return manifest[category]?.length ?? 0;
 }

@@ -18,6 +18,7 @@ export function App() {
     setTone,
     currentCategory,
     currentRegion,
+    currentAnimatedSub,
     activeFolderKey,
     searchQuery,
     setSearchQuery,
@@ -31,6 +32,7 @@ export function App() {
     dismissToast,
     selectCategory,
     selectRegion,
+    selectAnimatedSub,
     toggleWatchlist,
     openContextMenu,
     closeContextMenu,
@@ -97,49 +99,48 @@ export function App() {
           <ControlsBar
             currentCategory={currentCategory}
             currentRegion={currentRegion}
+            currentAnimatedSub={currentAnimatedSub}
             onSelectRegion={selectRegion}
+            onSelectAnimatedSub={selectAnimatedSub}
             watchlistVisible={watchlistVisible}
             onToggleWatchlist={toggleWatchlist}
           />
 
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeFolderKey}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <WatchlistSection
-                visible={watchlistVisible}
-                folderKey={activeFolderKey}
-                files={groupedPosters.unwatched}
-                totalFolderFiles={folderStats.total}
-                searchQuery={searchQuery}
-                isDraggingAny={Boolean(draggedItem)}
-                onContextMenu={handleOpenContextMenu}
-                onDragStartItem={(folderKey, file) => setDraggedItem({ folderKey, file })}
-                onDragEndItem={() => setDraggedItem(null)}
-                onDropPoster={handleDropOnTarget}
-              />
+          <motion.div
+            key={activeFolderKey}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <WatchlistSection
+              visible={watchlistVisible}
+              folderKey={activeFolderKey}
+              files={groupedPosters.unwatched}
+              totalFolderFiles={folderStats.total}
+              searchQuery={searchQuery}
+              isDraggingAny={Boolean(draggedItem)}
+              onContextMenu={handleOpenContextMenu}
+              onDragStartItem={(folderKey, file) => setDraggedItem({ folderKey, file })}
+              onDragEndItem={() => setDraggedItem(null)}
+              onDropPoster={handleDropOnTarget}
+            />
 
-              <div className="flex flex-col gap-10">
-                {tiers.map((tier) => (
-                  <TierSection
-                    key={tier.id}
-                    tier={tier}
-                    folderKey={activeFolderKey}
-                    files={groupedPosters.byTier[tier.id]}
-                    isDraggingAny={Boolean(draggedItem)}
-                    onContextMenu={handleOpenContextMenu}
-                    onDragStartItem={(folderKey, file) => setDraggedItem({ folderKey, file })}
-                    onDragEndItem={() => setDraggedItem(null)}
-                    onDropPoster={handleDropOnTarget}
-                  />
-                ))}
-              </div>
-            </motion.div>
-          </AnimatePresence>
+            <div className="flex flex-col gap-10">
+              {tiers.map((tier) => (
+                <TierSection
+                  key={tier.id}
+                  tier={tier}
+                  folderKey={activeFolderKey}
+                  files={groupedPosters.byTier[tier.id]}
+                  isDraggingAny={Boolean(draggedItem)}
+                  onContextMenu={handleOpenContextMenu}
+                  onDragStartItem={(folderKey, file) => setDraggedItem({ folderKey, file })}
+                  onDragEndItem={() => setDraggedItem(null)}
+                  onDropPoster={handleDropOnTarget}
+                />
+              ))}
+            </div>
+          </motion.div>
         </main>
 
         <ContextMenu

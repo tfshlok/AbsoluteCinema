@@ -56,7 +56,7 @@ export function TierSection({
       {/* Left Sticky Tier Heading */}
       <div className="lg:sticky lg:top-28 lg:self-start">
         <div className="flex items-center gap-2.5">
-          <span className={`h-2 w-2 rounded-full ${tier.dotColor}`} />
+          <span className={`h-2 w-2 rounded-full ${tier.dotColor} ${tier.dotGlow}`} />
           <span className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-zinc-500">
             {tier.subtitle}
           </span>

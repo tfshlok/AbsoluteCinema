@@ -13,6 +13,7 @@ const UI_PREFS_KEY = 'theArchivePrefs';
 export interface UiPreferences {
   lastCategory?: string;
   lastRegion?: string;
+  lastAnimatedSub?: string;
   watchlistOpen?: boolean;
   tone?: ToneId;
 }

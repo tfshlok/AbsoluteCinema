@@ -8,6 +8,7 @@ import {
   resolveFolderKey,
 } from '../constants/archive';
 import type {
+  AnimatedSubId,
   ArchiveStateMap,
   CategoryId,
   ContextMenuState,
@@ -53,6 +54,11 @@ function getInitialRegion(): RegionId {
   return prefs.lastRegion === 'indian' ? 'indian' : 'global';
 }
 
+function getInitialAnimatedSub(): AnimatedSubId {
+  const prefs = loadUiPrefs();
+  return prefs.lastAnimatedSub === 'series' ? 'series' : 'movies';
+}
+
 function getInitialTone(): ToneId {
   const prefs = loadUiPrefs();
   if (prefs.tone && TONE_OPTIONS.some((t) => t.id === prefs.tone)) {
@@ -66,6 +72,8 @@ export function useArchiveState() {
   const [tone, setTone] = useState<ToneId>(getInitialTone);
   const [currentCategory, setCurrentCategory] = useState<CategoryId>(getInitialCategory);
   const [currentRegion, setCurrentRegion] = useState<RegionId>(getInitialRegion);
+  const [currentAnimatedSub, setCurrentAnimatedSub] =
+    useState<AnimatedSubId>(getInitialAnimatedSub);
   const [searchQuery, setSearchQuery] = useState('');
   const [manualWatchlistOverride, setManualWatchlistOverride] = useState<boolean | null>(() => {
     const prefs = loadUiPrefs();
@@ -90,8 +98,8 @@ export function useArchiveState() {
   const toastTimerRef = useRef<number | null>(null);
 
   const activeFolderKey = useMemo(
-    () => resolveFolderKey(currentCategory, currentRegion),
-    [currentCategory, currentRegion],
+    () => resolveFolderKey(currentCategory, currentRegion, currentAnimatedSub),
+    [currentCategory, currentRegion, currentAnimatedSub],
   );
 
   const currentFiles = useMemo(() => manifest[activeFolderKey] ?? [], [activeFolderKey]);
@@ -169,10 +177,11 @@ export function useArchiveState() {
     saveUiPrefs({
       lastCategory: currentCategory,
       lastRegion: currentRegion,
+      lastAnimatedSub: currentAnimatedSub,
       watchlistOpen: manualWatchlistOverride ?? undefined,
       tone,
     });
-  }, [currentCategory, currentRegion, manualWatchlistOverride, tone]);
+  }, [currentCategory, currentRegion, currentAnimatedSub, manualWatchlistOverride, tone]);
 
   const showToast = useCallback((title: string, targetLabel: string, canUndo: boolean) => {
     if (toastTimerRef.current) {
@@ -236,6 +245,11 @@ export function useArchiveState() {
 
   const selectRegion = useCallback((region: RegionId) => {
     setCurrentRegion(region);
+    setContextMenu((prev) => ({ ...prev, isOpen: false }));
+  }, []);
+
+  const selectAnimatedSub = useCallback((sub: AnimatedSubId) => {
+    setCurrentAnimatedSub(sub);
     setContextMenu((prev) => ({ ...prev, isOpen: false }));
   }, []);
 
@@ -354,6 +368,7 @@ export function useArchiveState() {
     setTone,
     currentCategory,
     currentRegion,
+    currentAnimatedSub,
     activeFolderKey,
     searchQuery,
     setSearchQuery,
@@ -368,6 +383,7 @@ export function useArchiveState() {
     dismissToast: () => setToast(null),
     selectCategory,
     selectRegion,
+    selectAnimatedSub,
     toggleWatchlist,
     openContextMenu,
     closeContextMenu,

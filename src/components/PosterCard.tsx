@@ -49,7 +49,7 @@ export function PosterCard({
         e.preventDefault();
         onContextMenu(e, folderKey, file);
       }}
-      className={`poster-card-surface group relative aspect-[2/3] w-full cursor-grab overflow-hidden rounded-xl border border-white/[0.07] bg-[#0a0a0c] active:cursor-grabbing ${tierHoverClasses}`}
+      className={`poster-card-surface group relative aspect-[2/3] w-full cursor-grab overflow-hidden rounded-xl border border-white/[0.08] bg-[#0a0a0c] active:cursor-grabbing ${tierHoverClasses}`}
     >
       {/* Shimmer skeleton while image decodes */}
       {!loaded && !errored && (
@@ -58,7 +58,7 @@ export function PosterCard({
         </div>
       )}
 
-      {/* Poster artwork (always GPU-composited for silky smooth hover zoom) */}
+      {/* Poster artwork */}
       {!errored ? (
         <img
           src={src}
@@ -77,6 +77,9 @@ export function PosterCard({
           {title}
         </div>
       )}
+
+      {/* Subtle inner crisp edge */}
+      <div className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-inset ring-white/[0.05]" />
 
       {/* Quick rank button for trackpad/touch */}
       <button
@@ -105,7 +108,7 @@ export function PosterCard({
 
       {/* Bottom title gradient */}
       <div
-        className={`pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/60 to-transparent ${
+        className={`pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/65 to-transparent transition-opacity duration-200 ${
           compact ? 'px-2 pb-2 pt-9' : 'px-2.5 pb-2.5 pt-11'
         }`}
       >

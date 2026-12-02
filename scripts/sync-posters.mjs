@@ -10,7 +10,8 @@ const OUTPUT_PATH = path.join(ROOT_DIR, 'src', 'data', 'posters.json');
 export const FOLDER_KEYS = [
   'movies',
   'indianmovies',
-  'animated',
+  'animatedmovies',
+  'animatedseries',
   'shows',
   'indianshows',
   'anime',

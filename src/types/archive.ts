@@ -11,10 +11,13 @@ export type CategoryId =
 
 export type RegionId = 'global' | 'indian';
 
+export type AnimatedSubId = 'movies' | 'series';
+
 export type FolderKey =
   | 'movies'
   | 'indianmovies'
-  | 'animated'
+  | 'animatedmovies'
+  | 'animatedseries'
   | 'shows'
   | 'indianshows'
   | 'anime'
